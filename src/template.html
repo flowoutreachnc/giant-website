@@ -1,0 +1,675 @@
+<title>GiANT Organization</title>
+<meta name="claude:search" content="Nonprofit website for a youth leadership group, with a donate popup, programs, impact numbers, partner logos and a contact form. Bold red, black and white design with photos and short video clips. A charity landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;500;700;900&family=Sora:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: white page with black bands, one red accent. Nala-style flow: video hero, challenge, stat row, pillars, story, project, video, ways in, red CTA band, black footer. */
+:root{
+  --red:#FF0000;
+  --red-ink:#E00000;
+  --ink:#141414;
+  --paper:#FFFFFF;
+  --mist:#F2F2F2;
+  --stone:#8A8A8A;
+  --line:#E2E2E2;
+  --on-dark:#FFFFFF;
+  --on-dark-soft:#B8B8B8;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1180px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red-ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.55em;font-family:var(--body);font-weight:600;font-size:.95rem;letter-spacing:.04em;text-decoration:none;border-radius:999px;padding:.95em 1.7em;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:var(--paper)}
+.btn-red:hover{background:var(--red-ink)}
+.btn-ghost{border-color:currentColor;background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.on-dark .btn-ghost:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.heart{width:1em;height:1em;flex:none}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.logo img{height:46px;width:auto;display:block}
+.nav{display:flex;gap:34px}
+.nav a{text-decoration:none;font-size:.95rem;color:var(--ink);position:relative;padding-block:6px}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.nav a:hover::after{transform:scaleX(1)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top .btn{padding:.75em 1.5em;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;padding:10px;color:var(--ink)}
+.menu-btn span{display:block;height:2px;background:currentColor;margin:5px 0;transition:transform .2s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{border-top:1px solid var(--line);background:var(--paper)}
+.mobile-nav .wrap{display:grid;padding-block:8px 18px}
+.mobile-nav a{text-decoration:none;font-family:var(--display);font-weight:500;font-size:1.1rem;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:880px){.nav{display:none}.menu-btn{display:block}.logo img{height:38px}}
+@media (min-width:881px){.mobile-nav{display:none!important}}
+
+/* Side donate tab (like the reference) */
+.side-donate{position:fixed;left:0;top:42%;z-index:40;background:var(--red);color:var(--paper);text-decoration:none;writing-mode:vertical-rl;transform:rotate(180deg);padding:18px 10px;padding-right:calc(10px + env(safe-area-inset-left,0px));border-radius:0 8px 8px 0;font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.side-donate .heart{transform:rotate(90deg)}
+@media (max-width:600px){.side-donate{display:none}}
+
+/* Hero */
+.hero{position:relative;background:var(--ink);color:var(--on-dark);overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(115deg,#141414 0 22px,#1b1b1b 22px 44px)}
+.hero-media video,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.hero-media img{animation:drift 26s ease-in-out infinite alternate;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.hero-media img{animation:none}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 80% at 50% 110%,rgba(255,0,0,.28),transparent 60%),linear-gradient(180deg,rgba(20,20,20,.55),rgba(20,20,20,.82))}
+.hero .wrap{padding-block:clamp(72px,12vw,140px) clamp(64px,9vw,110px);display:grid;justify-items:center;text-align:center;gap:26px}
+.tags{display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;font-size:.95rem;color:var(--on-dark-soft);letter-spacing:.04em}
+.tags span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:10px;vertical-align:middle}
+.word-stage{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.6rem,10vw,7.4rem);line-height:.95;letter-spacing:-.01em;min-height:1.05em;display:flex;align-items:center;justify-content:center}
+.word-stage .lead{color:var(--on-dark)}
+.word{display:inline-block;color:var(--red)}
+.word.swap{animation:rise .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(.35em);opacity:.0}to{transform:none;opacity:1}}
+.hero h1{font-family:var(--body);font-weight:400;font-size:clamp(1.12rem,2.2vw,1.45rem);line-height:1.6;max-width:44ch;color:var(--on-dark)}
+.hero h1 strong{font-weight:700}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.hero .btn-ghost{color:var(--on-dark)}
+
+/* Sections */
+section{scroll-margin-top:90px}
+.band{padding-block:clamp(64px,9vw,112px)}
+.band.mist{background:var(--mist)}
+.center{text-align:center;display:grid;justify-items:center;gap:20px}
+.h2{font-size:clamp(1.8rem,4.2vw,3rem);font-weight:700;letter-spacing:-.01em}
+.lede{font-size:clamp(1.02rem,1.6vw,1.15rem);max-width:62ch;color:#2b2b2b}
+.lede b{color:var(--ink)}
+.read-more{font-weight:600;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.read-more:hover{color:var(--red-ink)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:56px;width:100%}
+.stat{display:grid;justify-items:center;text-align:center;gap:10px;padding:8px}
+.stat svg{width:52px;height:52px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.num{font-family:var(--display);font-weight:200;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.num .plus{color:var(--red);font-weight:300}
+.stat .label{font-weight:600;font-size:.95rem;max-width:20ch;line-height:1.35}
+.stat .note{font-size:.8rem;color:var(--stone)}
+.mini-stats{margin-top:44px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.chip{display:inline-flex;align-items:baseline;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 18px;font-size:.9rem}
+.chip b{font-family:var(--display);font-weight:500;color:var(--red-ink)}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px}}
+
+/* Pillars */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:52px;width:100%}
+.pillar{position:relative;overflow:hidden;isolation:isolate;min-height:400px;border-radius:6px;background:var(--ink);color:var(--paper);padding:26px 24px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-width:0}
+.pillar .bg{position:absolute;inset:-6%;z-index:-2;background-size:cover;background-position:center 35%;filter:grayscale(1) contrast(1.05);animation:drift 18s ease-in-out infinite alternate;transition:filter .5s ease}
+.pillar:nth-child(2) .bg{animation-duration:22s;animation-delay:-6s}
+.pillar:nth-child(3) .bg{animation-duration:20s;animation-delay:-12s}
+.pillar:nth-child(4) .bg{animation-duration:24s;animation-delay:-3s}
+.pillar::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,20,20,.05) 25%,rgba(20,20,20,.88) 100%)}
+.pillar:hover .bg{filter:grayscale(0)}
+.pillar h3{font-size:1.25rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.pillar h3::before{content:"";width:22px;height:3px;background:var(--red);flex:none}
+.pillar p{color:#D9D9D9;font-size:.95rem}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.14) translate(-3%,-2%)}}
+@media (prefers-reduced-motion:reduce){.pillar .bg{animation:none}}
+@media (max-width:900px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.pillar{min-height:340px}}
+@media (max-width:480px){.pillars{grid-template-columns:1fr}.pillar{min-height:300px}}
+
+/* Story / about */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.split > *{min-width:0}
+.story h2{margin-bottom:22px}
+.story .lede{margin-bottom:26px}
+.apart{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink)}
+.apart li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.apart .dot{width:10px;height:10px;background:var(--red);border-radius:50%;transform:translateY(-2px)}
+.apart b{font-family:var(--display);font-weight:500;font-size:1.02rem;display:block;margin-bottom:4px}
+.apart span.t{color:#444;font-size:.94rem}
+.about-split{align-items:start}
+.about-split .apart{margin-top:0}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* Project feature (dark) */
+.on-dark{background:var(--ink);color:var(--on-dark)}
+.project .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,72px);align-items:center}
+.project .wrap > *{min-width:0}
+.project .lede{color:var(--on-dark-soft)}
+.project .lede b{color:var(--on-dark)}
+.photo-slot{aspect-ratio:4/5;max-width:100%;border:1px dashed #4a4a4a;border-radius:6px;background:repeating-linear-gradient(115deg,#191919 0 18px,#1f1f1f 18px 36px);display:grid;place-items:center;text-align:center;padding:24px;color:var(--on-dark-soft);font-size:.9rem;position:relative}
+.photo-slot img{width:min(78%,360px);height:auto}
+.project-photo{margin:0;position:relative}
+.project-photo img{width:100%;height:auto;display:block;border-radius:6px}
+.project-photo figcaption{margin-top:10px;font-size:.8rem;color:#9a9a9a}
+.photo-slot small{position:absolute;bottom:16px;left:0;right:0;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-block:26px 30px}
+.week{border-top:2px solid var(--red);padding-top:10px}
+.week small{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+.week b{font-family:var(--display);font-weight:500;font-size:.95rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:.92rem;color:var(--on-dark-soft);margin-bottom:30px}
+.facts strong{color:var(--on-dark);font-family:var(--display);font-weight:500}
+@media (max-width:860px){.project .wrap{grid-template-columns:1fr}.photo-slot{aspect-ratio:16/10}.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Video */
+.video-box{position:relative;width:100%;max-width:980px;aspect-ratio:16/9;margin-top:40px;background:var(--ink);border-radius:8px;overflow:hidden;display:grid;place-items:center;color:var(--on-dark)}
+.video-box::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#141414 0 22px,#1b1b1b 22px 44px)}
+.video-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:relative;display:grid;justify-items:center;gap:14px;text-align:center;padding:16px}
+.play-circle{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(255,0,0,.18)}
+.play-circle svg{width:30px;height:30px;fill:var(--paper);margin-left:5px}
+.play small{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-soft)}
+
+/* Get involved */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px;width:100%;text-align:left}
+.way{border:1px solid var(--line);border-radius:6px;padding:26px 22px;display:grid;gap:12px;align-content:start;background:var(--paper);min-width:0}
+.way h3{font-size:1.02rem;font-weight:700}
+.way p{font-size:.93rem;color:#444}
+.way a{margin-top:6px;justify-self:start}
+@media (max-width:960px){.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ways{grid-template-columns:1fr}}
+
+/* Impact video */
+.story .h2{color:var(--paper)}
+.video-frame{position:relative;margin:40px auto 0;max-width:1000px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#000}
+.video-frame video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.video-poster{position:absolute;inset:0;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer;color:var(--paper);font:inherit}
+.video-poster img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05) brightness(.75);transition:filter .5s ease,transform .8s ease}
+.video-poster:hover img,.video-poster:focus-visible img{filter:grayscale(0) brightness(.85);transform:scale(1.03)}
+.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,0,0,.55);animation:pulse 2.2s ease-out infinite}
+.play svg{width:40px;height:40px;margin-left:5px}
+.video-label{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,0,0,.55)}100%{box-shadow:0 0 0 26px rgba(255,0,0,0)}}
+@media (max-width:600px){.play{width:72px;height:72px;margin:-36px 0 0 -36px}.play svg{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.play{animation:none}.video-poster img{transition:none}}
+/* Short branded clips */
+.reels{margin:56px auto 0;max-width:1000px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;text-align:left}
+.reels-copy h3{font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--paper);margin:12px 0 14px}
+.reels-copy p{color:var(--on-dark-soft)}
+.reel{margin:0;position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,.14);transition:transform .3s ease,border-color .3s ease}
+.reel:hover{transform:translateY(-4px);border-color:var(--red)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:linear-gradient(transparent,rgba(0,0,0,.75))}
+@media (max-width:760px){.reels{grid-template-columns:1fr 1fr}.reels-copy{grid-column:1/-1;text-align:center}}
+@media (prefers-reduced-motion:reduce){.reel{transition:none}.reel:hover{transform:none}}
+/* Partners */
+.partners-band{padding-block:clamp(56px,7vw,88px)}
+.partners{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.partners li{border:1px solid var(--line);border-radius:6px;min-height:120px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:var(--paper);transition:border-color .3s ease,transform .3s ease;min-width:0}
+.partners li:hover{border-color:var(--red);transform:translateY(-3px)}
+.partners b{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:.02em;color:var(--ink)}
+.partners span{font-size:.82rem;color:#555;letter-spacing:.06em;text-transform:uppercase}
+.partners .plogo{display:block;max-width:100%;height:auto;max-height:52px;width:auto;filter:grayscale(1);opacity:.85;transition:filter .3s ease,opacity .3s ease}
+.partners .plogo.cei{max-height:72px;border-radius:4px}
+.partners li:hover .plogo{filter:grayscale(0);opacity:1}
+@media (max-width:1000px){.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.partners li{transition:none}.partners li:hover{transform:none}}
+/* Proof strip */
+.proof{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 40px;padding-block:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.9rem;color:#444;text-align:center}
+.proof b{color:var(--ink)}
+
+/* CTA band */
+.cta{background:var(--red);color:var(--paper);text-align:center}
+.cta .wrap{padding-block:clamp(64px,9vw,104px);display:grid;justify-items:center;gap:20px}
+.cta h2{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.cta p{font-size:1.1rem;max-width:50ch}
+.btn-white{background:var(--paper);color:var(--red-ink)}
+.btn-white:hover{background:var(--ink);color:var(--paper)}
+.cta .btn-ghost{color:var(--paper)}
+.cta .btn-ghost:hover{background:var(--paper);color:var(--red-ink);border-color:var(--paper)}
+
+/* Footer */
+footer{background:var(--ink);color:var(--on-dark)}
+footer .wrap{padding-block:64px 28px}
+.foot{display:grid;grid-template-columns:1.1fr .8fr 1fr 1.4fr;gap:40px}
+.foot > *{min-width:0}
+.foot h4{font-family:var(--display);font-weight:500;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px;color:var(--on-dark)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.foot a{text-decoration:none;color:var(--on-dark-soft)}
+.foot a:hover{color:var(--on-dark)}
+.foot-logo img{height:50px;width:auto;margin-bottom:16px}
+.foot-tag{color:var(--on-dark-soft);font-size:.92rem;max-width:30ch}
+.email{color:var(--on-dark);font-weight:600;word-break:break-all;user-select:all}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:40px;height:40px;border-radius:50%;border:1px solid #3a3a3a;display:grid;place-items:center;color:var(--on-dark)}
+.socials a:hover{background:var(--red);border-color:var(--red)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+form.partner{display:grid;gap:10px}
+form.partner label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a}
+form.partner input,form.partner select,form.partner textarea{width:100%;background:#1e1e1e;border:1px solid #333;color:var(--on-dark);border-radius:6px;padding:12px 14px;font:inherit;font-size:.95rem}
+form.partner input:focus,form.partner select:focus,form.partner textarea:focus{border-color:var(--red);outline:none}
+form.partner .btn{justify-self:start;padding:.8em 1.6em}
+.form-msg{font-size:.88rem;color:var(--on-dark-soft);min-height:1.2em}
+.copy{margin-top:48px;padding-top:22px;border-top:1px solid #2a2a2a;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:#8a8a8a}
+@media (max-width:960px){.foot{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot{grid-template-columns:1fr}}
+
+/* Donate popup */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(20,20,20,.72);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.modal.open{opacity:1;visibility:visible}
+.modal-card{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:translateY(16px) scale(.98);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.modal.open .modal-card{transform:none}
+.btn-ghost-dark{display:block;text-align:center;margin-top:10px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.modal-top{background:var(--ink);color:var(--paper);padding:30px 28px 26px;display:grid;gap:12px;border-bottom:4px solid var(--red)}
+.modal-top img{height:40px;width:auto}
+.modal-top h2{font-size:clamp(1.4rem,4.4vw,1.9rem);font-weight:900;text-transform:uppercase;line-height:1.05}
+.modal-body{padding:24px 28px 28px;display:grid;gap:18px}
+.modal-body p{color:#3a3a3a}
+.modal-body .btn{justify-content:center;width:100%;font-size:1.02rem;padding:1.05em 1.4em}
+.modal-note{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.8rem;color:var(--stone);text-align:center}
+.modal-note svg{width:14px;height:14px;fill:currentColor;flex:none}
+.modal-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--paper);font-size:1.4rem;line-height:1;cursor:pointer}
+.modal-x:hover{background:var(--red)}
+.modal-later{background:none;border:0;color:var(--stone);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;justify-self:center}
+@media (prefers-reduced-motion:reduce){.modal,.modal-card{transition:none}}
+</style>
+
+<a class="side-donate" href="#donate" data-donate>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="GiANT home"><img src="data:image/png;base64,__RED__" alt="GiANT" width="660" height="297"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Our Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#involved">Get Involved</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-red" href="#donate" data-donate>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="wrap">
+      <a href="#work">Our Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#impact">Our Impact</a>
+      <a href="#involved">Get Involved</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO: background video. Put the impact video file in the <source> below when it is hosted. -->
+  <section class="hero on-dark" aria-label="Welcome">
+    <div class="hero-media" aria-hidden="true">
+      <img src="data:image/jpeg;base64,__HERO__" alt="">
+      <!-- Impact video plays here as the background. Add the file: <source src="impact.mp4" type="video/mp4"> -->
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" hidden></video>
+    </div>
+    <div class="wrap">
+      <div class="tags"><span>discover your purpose</span><span>grow together</span><span>make an impact</span></div>
+      <div class="word-stage" aria-live="off"><span class="word" id="word">Be GiANT</span></div>
+      <h1>We empower young adults to <strong>discover and unlock their inner GiANT</strong>, the unique skills and potential that live inside everyone.</h1>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="#story">&#9654;&nbsp; Watch Our Story</a>
+        <a class="btn btn-red" href="#donate" data-donate>Support Us Today <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT VIDEO -->
+  <section class="band on-dark story" id="story" aria-labelledby="storyTitle">
+    <div class="wrap center">
+      <span class="eyebrow">Watch Our Story</span>
+      <h2 class="h2" id="storyTitle" style="margin-top:14px">See the impact for yourself.</h2>
+      <div class="video-frame" id="videoFrame">
+        <video id="storyVideo" src="giant-impact-video.mp4" preload="none" playsinline></video>
+        <button class="video-poster" id="videoPoster" type="button" aria-label="Play the GiANT impact video">
+          <img src="data:image/jpeg;base64,__STORY__" alt="" width="1400" height="787" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="video-label" id="videoLabel">Play the full impact video</span>
+        </button>
+      </div>
+      <div class="reels">
+        <div class="reels-copy">
+          <span class="eyebrow">That's GiANT</span>
+          <h3>Short clips from our team.</h3>
+          <p>Quick looks at who we are. Follow us for more.</p>
+        </div>
+        <figure class="reel"><video class="reel-video" src="data:video/mp4;base64,__VANIM__" muted loop playsinline preload="metadata" aria-label="That's GiANT animated logo"></video><figcaption>That's GiANT</figcaption></figure>
+        <figure class="reel"><video class="reel-video" src="data:video/mp4;base64,__VFOLLOW__" muted loop playsinline preload="metadata" aria-label="Follow GiANT for more purposeful content"></video><figcaption>Follow us</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE CHALLENGE -->
+  <section class="band" id="work">
+    <div class="wrap center">
+      <span class="eyebrow">The Challenge</span>
+      <h2 class="h2">Young adults need more than motivation.</h2>
+      <p class="lede">Ages 18 to 25 are a big turning point. Many young people feel unsure about who they are, where they belong, and what skills they need next. School teaches a lot, but it does not always teach <b>money, networking, interviews or how to lead.</b> And growth is hard to do alone.</p>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="#pillars">See How We Help &rsaquo;</a>
+        <a class="btn btn-red" href="#donate" data-donate>Support Us Today</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT NUMBERS -->
+  <section class="band mist" id="impact">
+    <div class="wrap center">
+      <span class="eyebrow">Our Impact</span>
+      <h2 class="h2">Real people. Real growth.</h2>
+      <div class="stats">
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="32" cy="15" r="6"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12M21 40c0-7 5-12 11-12s10 5 10 12"/></svg>
+          <div class="num" data-count="1500">1,500<span class="plus">+</span></div>
+          <div class="label">young adults served since we started</div>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 10 11 1.6-8 7.8 1.9 11L24 31.2 14.1 36.4 16 25.4 8 17.6 19 16z"/></svg>
+          <div class="num" data-count="252">252</div>
+          <div class="label">young adults in one year</div>
+          <div class="note">2025</div>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c5 5 7 11 7 17s-2 12-7 17M24 7c-5 5-7 11-7 17s2 12 7 17"/></svg>
+          <div class="num" data-count="1000">1,000<span class="plus">+</span></div>
+          <div class="label">children and families reached in Oaxaca, Mexico</div>
+          <div class="note">Summer 2026</div>
+        </div>
+        <div class="stat">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30l9-3 9 4 12-5c2-1 4 2 2 3l-14 8-12-3-6 3"/><path d="M24 22s-8-4.6-8-10a4.5 4.5 0 018-2.7 4.5 4.5 0 018 2.7c0 5.4-8 10-8 10z"/></svg>
+          <div class="num" data-count="50">50<span class="plus">+</span></div>
+          <div class="label">service hours given back</div>
+        </div>
+      </div>
+      <div class="mini-stats" aria-label="More numbers">
+        <span class="chip"><b>20</b> events a year</span>
+        <span class="chip"><b>15</b> workshops</span>
+        <span class="chip"><b>12</b> industry leaders</span>
+        <span class="chip"><b>5</b> community partners</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR PILLARS (the solution) -->
+  <section class="band" id="pillars">
+    <div class="wrap center">
+      <span class="eyebrow">Our Solution</span>
+      <h2 class="h2">Four pillars. One GiANT.</h2>
+      <p class="lede">Every workshop, event and service project uses one or more of our four pillars. One week you are learning about money, the next you are at a pool party, then you are serving at a local shelter. We mix it up because you need all of it to grow.</p>
+      <div class="pillars" style="text-align:left">
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PG__)" aria-hidden="true"></span><h3>Growth</h3><p>Step outside your comfort zone. Find new skills and build real confidence.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PK__)" aria-hidden="true"></span><h3>Knowledge</h3><p>Workshops on skills you need now: money, LinkedIn, AI tools and interview prep.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PC__)" aria-hidden="true"></span><h3>Community</h3><p>A place where you feel seen, supported and connected to people and leaders.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PS__)" aria-hidden="true"></span><h3>Service</h3><p>Give back to your community and find a deeper sense of purpose.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / STORY -->
+  <section class="band mist" id="about">
+    <div class="wrap split about-split">
+      <div class="story">
+        <span class="eyebrow">About GiANT</span>
+        <h2 class="h2" style="margin-top:14px">Young people helping young people.</h2>
+        <p class="lede">GiANT started at Wingate University as a student-led community. We are learning and growing together. You can show up as you are, try new things, and fail without fear, because failing is part of growing.</p>
+        <a class="read-more" href="#involved">Come to an event &rsaquo;</a>
+      </div>
+      <ul class="apart">
+        <li><span class="dot"></span><div><b>Peer-led</b><span class="t">Young people helping young people. Real, not scripted.</span></div></li>
+        <li><span class="dot"></span><div><b>Be yourself</b><span class="t">A judgment-free space to take risks and grow.</span></div></li>
+        <li><span class="dot"></span><div><b>We mix it up</b><span class="t">Career skills, real connection and service in one place.</span></div></li>
+        <li><span class="dot"></span><div><b>What you actually need</b><span class="t">Money, interviews and leadership, not theory.</span></div></li>
+        <li><span class="dot"></span><div><b>Failing is part of growing</b><span class="t">We learn from mistakes, together.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECT: OAXACA -->
+  <section class="band on-dark project" id="projects">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Our Projects</span>
+        <h2 class="h2" style="margin-block:14px 20px">Oaxaca, Mexico</h2>
+        <p class="lede">In summer 2026 our team spent four weeks with <b>Centro Esperanza Infantil (CEI)</b> in Oaxaca. We taught youth leadership workshops, helped build systems, and lived alongside the community.</p>
+        <div class="weeks" aria-label="Four week curriculum">
+          <div class="week"><small>Week 1</small><b>Identity</b></div>
+          <div class="week"><small>Week 2</small><b>Storytelling</b></div>
+          <div class="week"><small>Week 3</small><b>AI &amp; Tech</b></div>
+          <div class="week"><small>Week 4</small><b>Legacy</b></div>
+        </div>
+        <div class="facts">
+          <span><strong>July 6 to Aug 2</strong> 2026</span>
+          <span><strong>1,000+</strong> children and families reached</span>
+          <span><strong>4</strong> weeks</span>
+        </div>
+        <a class="btn btn-red" href="#donate" data-donate>Support Our Work</a>
+      </div>
+      <figure class="project-photo"><img src="data:image/jpeg;base64,__OAX__" alt="A GiANT team member smiling with kids at Centro Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="wrap">
+    <div class="proof">
+      <span><b>RSO Program of the Year</b>, Wingate University</span>
+      <span><b>RSO Community Service Award</b></span>
+      <span>Members now in <b>STEM, business and grad school</b></span>
+    </div>
+  </div>
+
+  <!-- PARTNERS -->
+  <section class="band partners-band" id="partners" aria-labelledby="partnersTitle">
+    <div class="wrap center">
+      <span class="eyebrow">Our Partners</span>
+      <h2 class="h2" id="partnersTitle" style="margin-top:14px">We grow with great partners.</h2>
+      <ul class="partners">
+        <li><img class="plogo" src="data:image/png;base64,__FLOW__" alt="Flow Outreach logo" width="126" height="42"><span>Flow Outreach</span></li>
+        <li><b>NCCDC</b><span>New Covenant CDC</span></li>
+        <li><img class="plogo" src="data:image/png;base64,__UCPS__" alt="Union County Public Schools logo" width="266" height="84"><span>Union County Schools</span></li>
+        <li><img class="plogo" src="data:image/png;base64,__CEC__" alt="Business Executive Club logo" width="240" height="240" style="max-height:64px"><span>Business Executive Club</span></li>
+        <li><img class="plogo cei" src="data:image/jpeg;base64,__CEI__" alt="Centro de Esperanza Infantil logo" width="355" height="360"><span>Centro Esperanza Infantil</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section class="band" id="involved">
+    <div class="wrap center">
+      <span class="eyebrow">Get Involved</span>
+      <h2 class="h2">Find your way in.</h2>
+      <p class="lede">Come once or come every week. Get involved as much as you want.</p>
+      <div class="ways">
+        <div class="way"><h3>Come to an event</h3><p>Ages 18 to 25. Just show up and see what we are about.</p><a class="read-more" href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener">See events &rsaquo;</a></div>
+        <div class="way"><h3>Volunteer</h3><p>Help plan events and serve your community with us.</p><a class="read-more" href="#contact">Sign up &rsaquo;</a></div>
+        <div class="way"><h3>Share your skills</h3><p>Lead a workshop or panel. Help young adults see what they can do.</p><a class="read-more" href="#contact">Speak with us &rsaquo;</a></div>
+        <div class="way"><h3>Partner or sponsor</h3><p>Your support goes straight to programs, not big staff costs.</p><a class="read-more" href="#contact">Partner with us &rsaquo;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta" id="donate" aria-label="Donate">
+    <div class="wrap">
+      <h2>Become a partner of change</h2>
+      <p>Help one more young adult step outside their comfort zone and unlock their inner GiANT.</p>
+      <div class="btn-row">
+        <a class="btn btn-white" href="#donate" data-donate>Donate Now <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="foot-logo"><img src="data:image/png;base64,__WHITE__" alt="GiANT" width="660" height="297"></div>
+        <p class="foot-tag">Discover Your Inner GiANT. Growth, Knowledge, Community and Service for young adults.</p>
+      </div>
+      <div>
+        <h4>Site Map</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#impact">Our Impact</a></li>
+          <li><a href="#involved">Get Involved</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <p class="email"><a href="mailto:__EMAIL__">__EMAIL__</a></p>
+        <h4 style="margin-top:26px">Follow Us</h4>
+        <div class="socials">
+          <a href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zm0 7.7a3 3 0 110-6 3 3 0 010 6zm6-7.9a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.7 2.8S2.1 5.4 2 7c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.7 4.2S6.4 20.9 8 21c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.3-1.7s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.1zm-2.1 9.9a3.2 3.2 0 01-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 01-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 011.8-1.8C7.6 3.2 10.6 3.3 12 3.3s4.4-.1 5.7.4a3.2 3.2 0 011.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Become a Partner of Change</h4>
+        <form class="partner" id="partnerForm" data-endpoint="__FORMTO__" novalidate>
+          <label for="pf-name">Name</label>
+          <input id="pf-name" name="name" type="text" autocomplete="name" required>
+          <label for="pf-email">Email</label>
+          <input id="pf-email" name="email" type="email" autocomplete="email" required>
+          <label for="pf-phone">Phone (optional)</label>
+          <input id="pf-phone" name="phone" type="tel" autocomplete="tel">
+          <label for="pf-interest">I want to</label>
+          <select id="pf-interest" name="interest"><option>Volunteer</option><option>Partner or sponsor</option><option>Lead a workshop</option><option>Donate or give monthly</option><option>Something else</option></select>
+          <label for="pf-message">Message</label>
+          <textarea id="pf-message" name="message" rows="3"></textarea>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn btn-red" type="submit">Send</button>
+          <p class="form-msg" id="formMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <div class="copy">
+      <span>&copy; 2026 GiANT Mindset. All rights reserved.</span>
+      <span>Discover Your Inner GiANT.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateTitle" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="modal-top">
+      <img src="data:image/png;base64,__WHITE__" alt="GiANT" width="660" height="297">
+      <h2 id="donateTitle">Help a young adult unlock their inner GiANT</h2>
+    </div>
+    <div class="modal-body">
+      <p>Your gift goes straight to workshops, events and service projects for young adults, and to our work with kids in Oaxaca.</p>
+      <a class="btn btn-red" id="stripeBtn" href="__STRIPE__" target="_blank" rel="noopener">Give now <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+      <a class="btn btn-ghost-dark" id="stripeAny" href="__STRIPE_ANY__" target="_blank" rel="noopener" hidden>Give any amount or monthly</a>
+      <div class="modal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 8V7a3 3 0 016 0v3z"/></svg>Secure checkout by Stripe</div>
+      <button class="modal-later" type="button" data-close>Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Mobile menu
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mobileNav');
+  btn.addEventListener('click',function(){
+    var open=btn.getAttribute('aria-expanded')==='true';
+    btn.setAttribute('aria-expanded',String(!open));
+    btn.setAttribute('aria-label',open?'Open menu':'Close menu');
+    nav.hidden=open;
+  });
+  nav.addEventListener('click',function(e){ if(e.target.tagName==='A'){ nav.hidden=true; btn.setAttribute('aria-expanded','false'); }});
+
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero word cycle
+  var words=['Be GiANT','Growth','Knowledge','Community','Service'], i=0, el=document.getElementById('word');
+  if(!reduce){
+    setInterval(function(){
+      i=(i+1)%words.length;
+      el.classList.remove('swap'); void el.offsetWidth;
+      el.textContent=words[i]; el.classList.add('swap');
+    },2200);
+  }
+
+  // Count-up when the numbers come into view (final values are already in the HTML)
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var node=en.target, end=+node.dataset.count, plus=node.querySelector('.plus'), t0=null, dur=1400;
+        var textNode=node.firstChild;
+        function step(ts){
+          if(!t0) t0=ts;
+          var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+          textNode.nodeValue=Math.round(end*e).toLocaleString('en-US');
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.num[data-count]').forEach(function(n){ io.observe(n); });
+  }
+
+  // Donate popup
+  var modal=document.getElementById('donateModal'), lastFocus=null;
+  function openDonate(){ lastFocus=document.activeElement; modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setTimeout(function(){ document.getElementById('stripeBtn').focus(); },50); }
+  function closeDonate(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('[data-donate]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); openDonate(); }); });
+  modal.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',closeDonate); });
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeDonate(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('open')) closeDonate(); });
+  document.getElementById('stripeBtn').addEventListener('click',function(e){ if(this.getAttribute('href').charAt(0)==='#'){ e.preventDefault(); this.firstChild.nodeValue='Stripe link goes here soon '; } });
+  // Show the popup once per visit after a few seconds
+  var seen=false; try{ seen=sessionStorage.getItem('giantDonateSeen')==='1'; }catch(err){}
+  if(!seen){ setTimeout(function(){ if(!modal.classList.contains('open')){ openDonate(); try{ sessionStorage.setItem('giantDonateSeen','1'); }catch(err){} } },9000); }
+
+  // Impact video as hero background (shows once a video source is added)
+  var hv=document.getElementById('heroVideo');
+  if(hv && hv.querySelector('source')){ hv.hidden=false; var still=hv.parentNode.querySelector('img'); if(still) still.style.display='none'; if(reduce){ hv.removeAttribute('autoplay'); hv.pause(); } }
+
+  // Short clips: play muted while on screen; still frame if the visitor prefers less motion.
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('.reel-video'));
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){vids.forEach(function(v){v.setAttribute('controls','');});return;}
+  if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.autoplay=true;var p=v.play();if(p&&p.catch)p.catch(function(){});});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}else{v.pause();}});},{threshold:.35});
+  vids.forEach(function(v){io.observe(v);});
+})();
+// Impact video: plays right on the page from the site's own video file.
+  (function(){
+    var v=document.getElementById('storyVideo'),poster=document.getElementById('videoPoster'),label=document.getElementById('videoLabel');
+    if(!v||!poster) return;
+    function missing(){ poster.style.display=''; v.removeAttribute('controls'); label.textContent='The full video plays here on the live site'; }
+    v.addEventListener('error',missing);
+    poster.addEventListener('click',function(){
+      poster.style.display='none'; v.setAttribute('controls','');
+      var p=v.play(); if(p&&p.catch){ p.catch(function(){ if(v.error||v.networkState===3) missing(); }); }
+    });
+  })();
+
+  // Give any amount button shows only once its Stripe link is set
+  var anyBtn=document.getElementById('stripeAny'); if(anyBtn && /^https:/.test(anyBtn.getAttribute('href'))) anyBtn.hidden=false;
+  // Partner form: sends to the inbox set in build.py (FormSubmit); preview mode if none
+  document.getElementById('partnerForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target, name=document.getElementById('pf-name').value.trim(), email=document.getElementById('pf-email').value.trim(), msg=document.getElementById('formMsg'), ep=f.getAttribute('data-endpoint');
+    if(!name||!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent='Please add your name and a valid email.'; return; }
+    if(!/^https:/.test(ep)){ msg.textContent='Thanks, '+name+'! This form will send to GiANT once the site is live.'; f.reset(); return; }
+    var data=new FormData(f); data.append('_subject','New GiANT website message: '+document.getElementById('pf-interest').value); data.append('_template','table');
+    msg.textContent='Sending...';
+    fetch(ep,{method:'POST',body:data,headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; msg.textContent='Thanks, '+name+'! We got your message and will reach out soon.'; f.reset(); }).catch(function(){ msg.textContent='Sorry, that did not send. Please DM us on Instagram @giantmindset.'; });
+  });
+})();
+</script>
