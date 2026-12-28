@@ -396,14 +396,14 @@ body::before{background:#000}
 .pillars4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%;margin-top:30px}
 .p4{position:relative;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#111;text-align:left;isolation:isolate}
 .p4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}
-.p4::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.85))}
+.p4::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.92))}
 .p4:hover img{transform:scale(1.05)}
 .p4-text{position:absolute;left:0;right:0;bottom:0;padding:22px 20px;color:#fff;display:grid;gap:6px}
 .p4-n{font-size:.75rem;letter-spacing:.14em;color:#cfcfcf}
 .p4 h3{font-size:1.4rem;font-weight:800;margin:0}
 .p4 p{margin:0;color:#dcdcdc;font-size:.92rem;line-height:1.45}
 @media (max-width:860px){.pillars4{grid-template-columns:1fr 1fr}}
-@media (max-width:480px){.pillars4{grid-template-columns:1fr}.p4{aspect-ratio:4/3}}
+@media (max-width:700px){.pillars4{grid-template-columns:1fr}.p4{aspect-ratio:5/4}}
 .who{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 .who button{font:inherit;font-weight:600;font-size:.92rem;border:1.5px solid #cfcfcf;background:#fff;color:#111;border-radius:999px;padding:.7em 1.2em;cursor:pointer}
 .who button[aria-selected="true"]{background:#000;border-color:#000;color:#fff}
