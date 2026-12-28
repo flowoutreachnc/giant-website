@@ -326,6 +326,7 @@ body::before{background:#000}
 .foot-logo img{height:30px;width:auto}
 
 /* v17: Green Chair style layout */
+[hidden]{display:none!important}
 .hero{min-height:min(92vh,860px);display:grid;align-items:center}
 .hero-media img{opacity:.45;filter:saturate(1.05)}
 .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 40%,rgba(0,0,0,.9)),radial-gradient(60% 55% at 20% 100%,rgba(255,196,0,.22),transparent 70%),radial-gradient(55% 50% at 55% 105%,rgba(10,95,220,.26),transparent 70%),radial-gradient(55% 55% at 90% 100%,rgba(255,90,10,.28),transparent 70%)}
@@ -454,8 +455,8 @@ body::before{background:#000}
   <!-- TESTIMONIALS -->
   <section class="band" id="voices" aria-labelledby="voicesTitle">
     <div class="wrap center">
-      <span class="eyebrow">In their words</span>
-      <h2 class="h2" id="voicesTitle">What our GiANTs are saying.</h2>
+      <span class="eyebrow" id="voicesEyebrow">Our GiANTs</span>
+      <h2 class="h2" id="voicesTitle">Where our members are now.</h2>
       <div class="quotes" id="quotes"></div>
       <div class="outcomes" id="outcomes">
         <div class="outcome"><b>STEM, business and corporate</b><span>Where GiANT members have started their careers</span></div>
@@ -822,6 +823,7 @@ body::before{background:#000}
   // Testimonials: real quotes set in build.py
   (function(){
     var Q=__QUOTES__, box=document.getElementById('quotes'); if(!box) return;
+    if(Q.length){ document.getElementById('voicesEyebrow').textContent='In their words'; document.getElementById('voicesTitle').textContent='What our GiANTs are saying.'; }
     Q.forEach(function(q){ var f=document.createElement('figure'); f.className='quote'; var pEl=document.createElement('p'); pEl.textContent=q.text; var c=document.createElement('cite'); c.textContent=q.who; f.appendChild(pEl); f.appendChild(c); box.appendChild(f); });
   })();
   // Story video: YouTube if set in build.py, else the site's own video file
