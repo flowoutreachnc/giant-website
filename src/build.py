@@ -19,6 +19,10 @@ t=t.replace('__LINKS__',json.dumps(L))
 # Real quotes from members, in their own words. Leave empty until Guy sends them.
 QUOTES=[]   # e.g. {'text':'...', 'who':'Name, GiANT member'}
 t=t.replace('__QUOTES__',json.dumps(QUOTES).replace('</','<\\/'))
+# Social links. Empty string = shows as "coming soon". Remove a key to hide it.
+SOCIALS={'instagram':'https://www.instagram.com/giantmindset/','tiktok':'','linkedin':'','x':''}
+t=t.replace('__SOCIALS__',json.dumps(SOCIALS))
+t=t.replace('__IG__',SOCIALS['instagram'])
 YOUTUBE=''  # 11-character YouTube video id for the impact video
 t=t.replace('__YOUTUBE__',YOUTUBE)
 t=t.replace('__FORMTO__','https://formsubmit.co/ajax/'+FORM_INBOX if FORM_INBOX else '')
