@@ -437,10 +437,11 @@ body::before{background:#000}
 .partners li{background:#0b0b0b;border-color:#222}
 .partners b{color:#fff}
 .partners span{color:#9a9a9a}
-.partners .plogo{filter:grayscale(1) invert(1) brightness(1.4);opacity:.9}
+.partners .plogo{filter:grayscale(1);opacity:1;background:#fff;padding:8px 12px;border-radius:10px;max-height:60px}
+.partners .plogo.cei{max-height:72px;padding:4px}
+.partners .plogo.flow{filter:grayscale(1) invert(1);background:transparent;padding:0}
 .partners li:hover .plogo{filter:none}
-.partners .plogo.cei{filter:grayscale(1);background:#fff;padding:4px}
-.partners li:hover .plogo.cei{filter:none}
+.partners li:hover .plogo.flow{filter:invert(1)}
 .who button{background:#0b0b0b;color:#fff;border-color:#333}
 .who button[aria-selected="true"]{background:#fff;color:#000;border-color:#fff}
 .who-panel{background:#0b0b0b;border:1px solid #222;box-shadow:none}
@@ -659,7 +660,7 @@ img,video{max-width:100%}
       <span class="eyebrow">Our Partners</span>
       <h2 class="h2" id="partnersTitle" style="margin-top:14px">We grow with great partners.</h2>
       <ul class="partners">
-        <li><img class="plogo" src="data:image/png;base64,__FLOW__" alt="Flow Outreach logo" width="126" height="42"><span>Flow Outreach</span></li>
+        <li><img class="plogo flow" src="data:image/png;base64,__FLOW__" alt="Flow Outreach logo" width="126" height="42"><span>Flow Outreach</span></li>
         <li><b>NCCDC</b><span>New Covenant CDC</span></li>
         <li><img class="plogo" src="data:image/png;base64,__UCPS__" alt="Union County Public Schools logo" width="266" height="84"><span>Union County Schools</span></li>
         <li><img class="plogo" src="data:image/png;base64,__CEC__" alt="Business Executive Club logo" width="240" height="240" style="max-height:64px"><span>Business Executive Club</span></li>
