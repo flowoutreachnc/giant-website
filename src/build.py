@@ -1,7 +1,7 @@
 import sys
 d=sys.argv[1]
 t=open(d+'/template.html').read()
-for key,f in [('RED','red'),('WHITE','white'),('HERO','hero'),('OAX','oax'),('STORY','story'),('FLOW','flow'),('UCPS','ucps'),('CEI','cei'),('CEC','cec'),('PG','pg'),('PK','pk'),('PC','pc'),('PS','ps'),('VANIM','vanim'),('VFOLLOW','vfollow')]:
+for key,f in [('DOTW','dotw'),('DOTSM','dotsm'),('FAV32','fav32'),('FAV180','fav180'),('MOVE','move'),('SMILE','smile'),('RED','red'),('WHITE','white'),('HERO','hero'),('OAX','oax'),('STORY','story'),('FLOW','flow'),('UCPS','ucps'),('CEI','cei'),('CEC','cec'),('PG','pg'),('PK','pk'),('PC','pc'),('PS','ps'),('VANIM','vanim'),('VFOLLOW','vfollow')]:
     t=t.replace('__%s__'%key,open('%s/%s.b64'%(d,f)).read().strip())
 t=t.replace('__STRIPE__','https://buy.stripe.com/5kQ14m5MfenX4rm6540sU00')
 # Set these when Guy gives them:

@@ -1,14 +1,16 @@
-<title>GiANT Organization</title>
+<title>GiANT Mindset</title>
 <meta name="claude:search" content="Nonprofit website for a youth leadership group, with a donate popup, programs, impact numbers, partner logos and a contact form. Bold red, black and white design with photos and short video clips. A charity landing page.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,__FAV32__">
+<link rel="apple-touch-icon" href="data:image/png;base64,__FAV180__">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;500;700;900&family=Sora:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
 <style>
 /* Layout: white page with black bands, one red accent. Nala-style flow: video hero, challenge, stat row, pillars, story, project, video, ways in, red CTA band, black footer. */
 :root{
-  --red:#FF0000;
-  --red-ink:#E00000;
+  --red:#EB141E;
+  --red-ink:#C80F18;
   --ink:#141414;
   --paper:#FFFFFF;
   --mist:#F2F2F2;
@@ -16,8 +18,8 @@
   --line:#E2E2E2;
   --on-dark:#FFFFFF;
   --on-dark-soft:#B8B8B8;
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --wrap:1180px;
   color-scheme:light;
 }
@@ -276,13 +278,50 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
 .modal-x:hover{background:var(--red)}
 .modal-later{background:none;border:0;color:var(--stone);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;justify-self:center}
 @media (prefers-reduced-motion:reduce){.modal,.modal-card{transition:none}}
+
+/* Rebrand Dec 2026: black Apple-style header and Think bigger hero */
+body::before{background:#000}
+.top{background:rgba(0,0,0,.92);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid #1f1f1f}
+.top .wrap{min-height:64px}
+.logo img{height:26px}
+.nav a{color:#E8E8E8;font-size:.9rem}
+.nav a::after{background:#fff}
+.top .btn{background:#fff;color:#000;letter-spacing:.02em;text-transform:none;font-size:.9rem;padding:.6em 1.3em}
+.top .btn:hover{background:#e6e6e6}
+.top .btn .heart{display:none}
+.menu-btn{color:#fff}
+.mobile-nav{background:#000;border-top-color:#1f1f1f}
+.mobile-nav a{color:#fff;border-bottom-color:#1f1f1f;font-weight:600}
+@media (max-width:880px){.logo img{height:22px}}
+.hero{background:#000}
+.hero-media{background:#000}
+.hero::after{background:radial-gradient(60% 55% at 20% 100%,rgba(255,196,0,.28),transparent 70%),radial-gradient(55% 50% at 55% 105%,rgba(10,95,220,.30),transparent 70%),radial-gradient(55% 55% at 90% 100%,rgba(255,90,10,.34),transparent 70%)}
+.hero-dots{position:absolute;inset:auto 0 0 0;height:55%;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+.hero .wrap{padding-block:clamp(88px,14vw,170px) clamp(80px,11vw,140px);gap:22px}
+.think{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,12vw,8.5rem);line-height:.98;letter-spacing:-.045em;color:#fff}
+.hero h1{color:#A8A8A8;font-size:clamp(1.1rem,2.2vw,1.5rem);font-weight:400;max-width:40ch}
+.btn-white{background:#fff;color:#000}
+.btn-white:hover{background:#e6e6e6}
+.hero .btn-ghost{border-color:#fff;color:#fff}
+.move-band{background:#000;line-height:0;border-top:1px solid #141414}
+.move-band video{display:block;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;object-fit:cover}
+.inside{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:44px;width:100%}
+.inside figure{margin:0;border-radius:10px;overflow:hidden;min-width:0;background:#111}
+.inside img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+@media (max-width:700px){.inside{grid-template-columns:1fr}}
+.h2{letter-spacing:-.03em;font-weight:800}
+.pillar h3{text-transform:none;letter-spacing:-.01em;font-weight:800}
+.modal-top{background:#000}
+.modal-top img{height:30px}
+.modal-top h2{text-transform:none;letter-spacing:-.02em;font-weight:800}
+.foot-logo img{height:30px;width:auto}
 </style>
 
 <a class="side-donate" href="#donate" data-donate>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="GiANT home"><img src="data:image/png;base64,__RED__" alt="GiANT" width="660" height="297"></a>
+    <a class="logo" href="#top" aria-label="GiANT home"><img src="data:image/png;base64,__DOTSM__" alt="GiANT Mindset" width="565" height="72"></a>
     <nav class="nav" aria-label="Main">
       <a href="#work">Our Work</a>
       <a href="#projects">Projects</a>
@@ -305,22 +344,25 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
 </header>
 
 <main id="top">
-  <!-- HERO: background video. Put the impact video file in the <source> below when it is hosted. -->
+  <!-- HERO -->
   <section class="hero on-dark" aria-label="Welcome">
     <div class="hero-media" aria-hidden="true">
-      <img src="data:image/jpeg;base64,__HERO__" alt="">
-      <!-- Impact video plays here as the background. Add the file: <source src="impact.mp4" type="video/mp4"> -->
       <video id="heroVideo" autoplay muted loop playsinline preload="auto" hidden></video>
     </div>
+    <div class="hero-dots" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="tags"><span>discover your purpose</span><span>grow together</span><span>make an impact</span></div>
-      <div class="word-stage" aria-live="off"><span class="word" id="word">Be GiANT</span></div>
-      <h1>We empower young adults to <strong>discover and unlock their inner GiANT</strong>, the unique skills and potential that live inside everyone.</h1>
+      <p class="think">Think bigger.</p>
+      <h1>We help young adults discover and unlock their inner GiANT.</h1>
       <div class="btn-row">
-        <a class="btn btn-ghost" href="#story">&#9654;&nbsp; Watch Our Story</a>
-        <a class="btn btn-red" href="#donate" data-donate>Support Us Today <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+        <a class="btn btn-white" href="#involved">Get involved</a>
+        <a class="btn btn-ghost" href="#story">Watch our story</a>
       </div>
     </div>
+  </section>
+
+  <!-- MOVING LOGO -->
+  <section class="move-band" aria-label="GiANT Mindset">
+    <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
   </section>
 
   <!-- IMPACT VIDEO -->
@@ -402,7 +444,7 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
   <!-- FOUR PILLARS (the solution) -->
   <section class="band" id="pillars">
     <div class="wrap center">
-      <span class="eyebrow">Our Solution</span>
+      <span class="eyebrow">The GiANT Framework</span>
       <h2 class="h2">Four pillars. One GiANT.</h2>
       <p class="lede">Every workshop, event and service project uses one or more of our four pillars. One week you are learning about money, the next you are at a pool party, then you are serving at a local shelter. We mix it up because you need all of it to grow.</p>
       <div class="pillars" style="text-align:left">
@@ -410,6 +452,18 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
         <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PK__)" aria-hidden="true"></span><h3>Knowledge</h3><p>Workshops on skills you need now: money, LinkedIn, AI tools and interview prep.</p></article>
         <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PC__)" aria-hidden="true"></span><h3>Community</h3><p>A place where you feel seen, supported and connected to people and leaders.</p></article>
         <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PS__)" aria-hidden="true"></span><h3>Service</h3><p>Give back to your community and find a deeper sense of purpose.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSIDE GIANT -->
+  <section class="band" id="inside" style="padding-top:0">
+    <div class="wrap center">
+      <span class="eyebrow">Inside GiANT</span>
+      <h2 class="h2">This is what it looks like.</h2>
+      <div class="inside">
+        <figure><img src="data:image/jpeg;base64,__HERO__" alt="The GiANT team jumping together outside" loading="lazy"></figure>
+        <figure><img src="data:image/jpeg;base64,__SMILE__" alt="A young person smiling at a GiANT program" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -513,7 +567,7 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
   <div class="wrap">
     <div class="foot">
       <div>
-        <div class="foot-logo"><img src="data:image/png;base64,__WHITE__" alt="GiANT" width="660" height="297"></div>
+        <div class="foot-logo"><img src="data:image/png;base64,__DOTW__" alt="GiANT Mindset" width="2070" height="260"></div>
         <p class="foot-tag">Discover Your Inner GiANT. Growth, Knowledge, Community and Service for young adults.</p>
       </div>
       <div>
@@ -564,7 +618,7 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
   <div class="modal-card">
     <button class="modal-x" type="button" data-close aria-label="Close">&times;</button>
     <div class="modal-top">
-      <img src="data:image/png;base64,__WHITE__" alt="GiANT" width="660" height="297">
+      <img src="data:image/png;base64,__DOTW__" alt="GiANT Mindset" width="2070" height="260">
       <h2 id="donateTitle">Help a young adult unlock their inner GiANT</h2>
     </div>
     <div class="modal-body">
@@ -593,7 +647,7 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
 
   // Hero word cycle
   var words=['Be GiANT','Growth','Knowledge','Community','Service'], i=0, el=document.getElementById('word');
-  if(!reduce){
+  if(el && !reduce){
     setInterval(function(){
       i=(i+1)%words.length;
       el.classList.remove('swap'); void el.offsetWidth;
