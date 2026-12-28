@@ -276,6 +276,14 @@ form.partner .btn{justify-self:start;padding:.8em 1.6em}
 .modal-note svg{width:14px;height:14px;fill:currentColor;flex:none}
 .modal-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--paper);font-size:1.4rem;line-height:1;cursor:pointer}
 .modal-x:hover{background:var(--red)}
+.give{display:grid;gap:12px}
+.give-freq{display:grid;grid-template-columns:1fr 1fr;background:#eee;border-radius:999px;padding:4px}
+.give-freq button{border:0;background:none;border-radius:999px;padding:.65em;font:inherit;font-weight:600;color:#555;cursor:pointer}
+.give-freq button.on{background:#000;color:#fff}
+.give-amts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.give-amts button{border:1.5px solid #d6d6d6;background:#fff;border-radius:10px;padding:.85em 0;font:inherit;font-weight:700;font-size:1.05rem;color:#111;cursor:pointer}
+.give-amts button.on{border-color:var(--red);background:var(--red);color:#fff}
+.give-hint{font-size:.85rem;color:var(--stone);text-align:center;margin:0}
 .modal-later{background:none;border:0;color:var(--stone);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;justify-self:center}
 @media (prefers-reduced-motion:reduce){.modal,.modal-card{transition:none}}
 
@@ -303,12 +311,13 @@ body::before{background:#000}
 .btn-white{background:#fff;color:#000}
 .btn-white:hover{background:#e6e6e6}
 .hero .btn-ghost{border-color:#fff;color:#fff}
-.move-band{background:#000;line-height:0;border-top:1px solid #141414}
-.move-band video{display:block;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;object-fit:cover}
-.inside{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:44px;width:100%}
+.brand-loop{display:block;width:clamp(170px,38vw,320px);aspect-ratio:16/9;object-fit:cover;margin:0 auto -6px;mix-blend-mode:screen;background:transparent;pointer-events:none}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:clamp(150px,22vw,260px);grid-auto-flow:dense;gap:10px;margin-top:40px;width:100%}
 .inside figure{margin:0;border-radius:10px;overflow:hidden;min-width:0;background:#111}
-.inside img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-@media (max-width:700px){.inside{grid-template-columns:1fr}}
+.inside figure.tall{grid-row:span 2}
+.inside img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.inside figure:hover img{transform:scale(1.04)}
+@media (max-width:700px){.inside{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:8px}}
 .h2{letter-spacing:-.03em;font-weight:800}
 .pillar h3{text-transform:none;letter-spacing:-.01em;font-weight:800}
 .modal-top{background:#000}
@@ -351,6 +360,7 @@ body::before{background:#000}
     </div>
     <div class="hero-dots" aria-hidden="true"></div>
     <div class="wrap">
+      <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
       <p class="think">Think bigger.</p>
       <h1>We help young adults discover and unlock their inner GiANT.</h1>
       <div class="btn-row">
@@ -360,10 +370,6 @@ body::before{background:#000}
     </div>
   </section>
 
-  <!-- MOVING LOGO -->
-  <section class="move-band" aria-label="GiANT Mindset">
-    <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
-  </section>
 
   <!-- IMPACT VIDEO -->
   <section class="band on-dark story" id="story" aria-labelledby="storyTitle">
@@ -462,8 +468,12 @@ body::before{background:#000}
       <span class="eyebrow">Inside GiANT</span>
       <h2 class="h2">This is what it looks like.</h2>
       <div class="inside">
+        <figure class="tall"><img src="data:image/jpeg;base64,__PH10__" alt="The GiANT team together on the Wingate campus" loading="lazy"></figure>
         <figure><img src="data:image/jpeg;base64,__HERO__" alt="The GiANT team jumping together outside" loading="lazy"></figure>
+        <figure><img src="data:image/jpeg;base64,__CEI636__" alt="A GiANT volunteer doing a puzzle with kids at CEI in Oaxaca" loading="lazy"></figure>
         <figure><img src="data:image/jpeg;base64,__SMILE__" alt="A young person smiling at a GiANT program" loading="lazy"></figure>
+        <figure><img src="data:image/jpeg;base64,__CEI653__" alt="A GiANT volunteer playing with a child at CEI" loading="lazy"></figure>
+        <figure class="tall"><img src="data:image/jpeg;base64,__PH02__" alt="The GiANT team on the steps of Efird Memorial Library" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -623,8 +633,22 @@ body::before{background:#000}
     </div>
     <div class="modal-body">
       <p>Your gift goes straight to workshops, events and service projects for young adults, and to our work with kids in Oaxaca.</p>
+      <div class="give" id="giveBox" hidden>
+        <div class="give-freq" role="group" aria-label="How often">
+          <button type="button" class="on" data-freq="once" aria-pressed="true">One time</button>
+          <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
+        </div>
+        <div class="give-amts" role="group" aria-label="Amount">
+          <button type="button" data-amt="25">$25</button>
+          <button type="button" class="on" data-amt="50">$50</button>
+          <button type="button" data-amt="100">$100</button>
+          <button type="button" data-amt="250">$250</button>
+          <button type="button" data-amt="500">$500</button>
+          <button type="button" data-amt="other">Other</button>
+        </div>
+        <p class="give-hint" id="giveHint" hidden>You type your own amount on the next screen.</p>
+      </div>
       <a class="btn btn-red" id="stripeBtn" href="__STRIPE__" target="_blank" rel="noopener">Give now <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
-      <a class="btn btn-ghost-dark" id="stripeAny" href="__STRIPE_ANY__" target="_blank" rel="noopener" hidden>Give any amount or monthly</a>
       <div class="modal-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 8V7a3 3 0 016 0v3z"/></svg>Secure checkout by Stripe</div>
       <button class="modal-later" type="button" data-close>Maybe later</button>
     </div>
@@ -713,8 +737,26 @@ body::before{background:#000}
     });
   })();
 
-  // Give any amount button shows only once its Stripe link is set
-  var anyBtn=document.getElementById('stripeAny'); if(anyBtn && /^https:/.test(anyBtn.getAttribute('href'))) anyBtn.hidden=false;
+  // Give options: amount + one time/monthly. Each option uses its own Stripe link,
+  // or the choose-your-amount link. Hidden until at least that link is set.
+  (function(){
+    var L=__LINKS__, box=document.getElementById('giveBox'), btn=document.getElementById('stripeBtn'), hint=document.getElementById('giveHint');
+    if(!box || !L.any) return;
+    box.hidden=false;
+    if(!Object.keys(L).some(function(k){return k.indexOf('monthly-')===0;})) box.querySelector('.give-freq').hidden=true;
+    var freq='once', amt='50';
+    function sync(){
+      var key=freq+'-'+amt, href=L[key]||L[freq+'-any']||L.any;
+      btn.setAttribute('href',href);
+      var exact=!!L[key];
+      hint.hidden=exact;
+      btn.firstChild.nodeValue=(amt==='other'||!exact)?'Give now ':'Give $'+amt+(freq==='monthly'?' a month ':' ');
+      box.querySelectorAll('[data-freq]').forEach(function(b){var on=b.getAttribute('data-freq')===freq;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+      box.querySelectorAll('[data-amt]').forEach(function(b){var on=b.getAttribute('data-amt')===amt;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+    }
+    box.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; if(b.hasAttribute('data-freq')) freq=b.getAttribute('data-freq'); if(b.hasAttribute('data-amt')) amt=b.getAttribute('data-amt'); sync();});
+    sync();
+  })();
   // Partner form: sends to the inbox set in build.py (FormSubmit); preview mode if none
   document.getElementById('partnerForm').addEventListener('submit',function(e){
     e.preventDefault();
