@@ -420,6 +420,117 @@ body::before{background:#000}
 .soc.soon{opacity:.5;pointer-events:none}
 .socials a{display:inline-flex}
 .mission-copy .lede{color:#C9C9C9}
+
+/* v19: all black site */
+:root{--paper:#000;--ink:#fff;--mist:#000;--line:#222;--stone:#9a9a9a}
+body{background:#000;color:#fff}
+body::before{background:#000}
+.band,.band.mist,.partners-band,#pillars,#involved{background:#000;color:#fff}
+.band+.band{border-top:1px solid #141414}
+.h2,.lede b{color:#fff}
+.lede{color:#bdbdbd}
+.eyebrow{color:#EB141E}
+.btn-ghost{color:#fff}
+.btn-ghost:hover{background:#fff;color:#000;border-color:#fff}
+.btn-white{background:#fff;color:#000}
+.brand-loop{width:clamp(150px,26vw,230px);margin:4px auto 0}
+.partners li{background:#0b0b0b;border-color:#222}
+.partners b{color:#fff}
+.partners span{color:#9a9a9a}
+.partners .plogo{filter:grayscale(1) invert(1) brightness(1.4);opacity:.9}
+.partners li:hover .plogo{filter:none}
+.partners .plogo.cei{filter:grayscale(1);background:#fff;padding:4px}
+.partners li:hover .plogo.cei{filter:none}
+.who button{background:#0b0b0b;color:#fff;border-color:#333}
+.who button[aria-selected="true"]{background:#fff;color:#000;border-color:#fff}
+.who-panel{background:#0b0b0b;border:1px solid #222;box-shadow:none}
+.who-panel h3{color:#fff}
+.who-panel ul{color:#c9c9c9}
+.istat{background:linear-gradient(160deg,#0e0e0e,#050505)}
+.cta{background:#000;border-top:1px solid #141414}
+.cta h2{text-transform:none;letter-spacing:-.03em;font-weight:800}
+.cta p{color:#bdbdbd}
+.cta .btn-white{background:#EB141E;color:#fff}
+.cta .btn-white:hover{background:#c80f18}
+.cta .btn-ghost:hover{color:#000}
+footer{background:#000;border-top:1px solid #141414}
+footer input,footer select,footer textarea{background:#0b0b0b;color:#fff;border-color:#2a2a2a}
+.project{background:#000}
+.weeks .week,.facts span{border-color:#222}
+.mobile-nav{background:#000}
+.mobile-nav a{color:#fff;border-bottom-color:#1f1f1f}
+.helper-panel{background:#0b0b0b;color:#fff;border:1px solid #222}
+.helper-panel a{color:#e6e6e6}
+.helper-panel a:hover{background:#151515}
+.modal-card{background:#0b0b0b;color:#fff}
+.modal-body p{color:#c9c9c9}
+.modal-later{color:#9a9a9a}
+.give-freq{background:#1a1a1a}
+.give-freq button{color:#bbb}
+.give-freq button.on{background:#fff;color:#000}
+.give-amts button{background:#111;border-color:#333;color:#fff}
+
+/* v19 phone pass */
+html,body{overflow-x:hidden}
+img,video{max-width:100%}
+@media (max-width:600px){
+  .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .band{padding-block:56px}
+  .h2{font-size:1.9rem;line-height:1.12}
+  .lede{font-size:1rem;line-height:1.6}
+  .eyebrow{font-size:.72rem}
+  .top .wrap{min-height:58px}
+  .top .btn{padding:.5em 1.1em;font-size:.85rem}
+  .hero{min-height:auto}
+  .hero .wrap{padding-block:72px 64px;gap:16px}
+  .think{font-size:3.3rem}
+  .hero h1{font-size:1.05rem;max-width:30ch}
+  .brand-loop{width:150px}
+  .btn-row{width:100%;display:grid;grid-template-columns:1fr;gap:10px}
+  .btn-row .btn{width:100%;justify-content:center}
+  .istats{gap:10px;margin-top:22px}
+  .istat{padding:18px 14px;border-radius:14px}
+  .istat .num{font-size:2.1rem}
+  .istat .label{font-size:.85rem}
+  .istat .more{font-size:.82rem}
+  .ticker{margin-top:30px}
+  .ticker-row{gap:32px;font-size:.85rem;padding:12px 0}
+  .mission{gap:28px}
+  .mission-copy{gap:14px}
+  .reels{margin-top:36px;gap:12px}
+  .reels-copy h3{font-size:1.3rem}
+  .project .wrap{gap:28px}
+  .weeks{gap:8px}
+  .facts{gap:10px 18px;font-size:.9rem}
+  .partners{gap:8px;margin-top:24px}
+  .partners li{min-height:96px;padding:16px 10px}
+  .partners span{font-size:.68rem}
+  .pillars4{gap:10px;margin-top:22px}
+  .p4{aspect-ratio:4/3;border-radius:14px}
+  .p4 h3{font-size:1.25rem}
+  .p4 p{font-size:.88rem}
+  .who{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:calc(100% + 40px);margin-inline:-20px;padding:2px 20px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .who::-webkit-scrollbar{display:none}
+  .who button{flex:none;font-size:.85rem;padding:.65em 1em}
+  .who-panel{padding:22px 18px}
+  .who-panel h3{font-size:1.3rem}
+  .soc-row{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+  .soc{justify-content:center;padding:12px 10px;font-size:.88rem}
+  .cta .wrap{padding-block:56px}
+  .cta h2{font-size:1.9rem}
+  .cta p{font-size:1rem}
+  footer .wrap{padding-block:44px 90px}
+  .foot{gap:30px}
+  .helper{left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .helper-btn{padding:8px;border-color:#333}
+  .helper-dot{width:30px;height:30px}
+  .helper-panel{min-width:0;width:calc(100vw - 24px);max-width:320px}
+  .modal-card{border-radius:16px}
+  .modal-top{padding:24px 20px 20px}
+  .modal-body{padding:20px}
+  .give-amts button{padding:.75em 0;font-size:1rem}
+}
+@media (max-width:380px){.think{font-size:2.8rem}.istats{grid-template-columns:1fr}.soc-row{grid-template-columns:1fr}}
 </style>
 
 <a class="side-donate" href="#donate" data-donate hidden>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
@@ -457,9 +568,9 @@ body::before{background:#000}
     </div>
     <div class="hero-dots" aria-hidden="true"></div>
     <div class="wrap">
-      <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
       <p class="think">Think bigger.</p>
       <h1>We help young adults discover and unlock their inner GiANT.</h1>
+      <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
       <div class="btn-row">
         <a class="btn btn-white" href="#ways">See how you can help</a>
         <a class="btn btn-ghost" href="#about">Watch our story</a>
