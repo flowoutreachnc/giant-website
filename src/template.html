@@ -324,16 +324,61 @@ body::before{background:#000}
 .modal-top img{height:30px}
 .modal-top h2{text-transform:none;letter-spacing:-.02em;font-weight:800}
 .foot-logo img{height:30px;width:auto}
+
+/* v17: Green Chair style layout */
+.hero{min-height:min(92vh,860px);display:grid;align-items:center}
+.hero-media img{opacity:.45;filter:saturate(1.05)}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 40%,rgba(0,0,0,.9)),radial-gradient(60% 55% at 20% 100%,rgba(255,196,0,.22),transparent 70%),radial-gradient(55% 50% at 55% 105%,rgba(10,95,220,.26),transparent 70%),radial-gradient(55% 55% at 90% 100%,rgba(255,90,10,.28),transparent 70%)}
+.hero h1{color:#E6E6E6}
+.story{background:#000}
+.mission{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
+.mission>*{min-width:0}
+.mission-copy{display:grid;gap:18px;justify-items:start}
+.mission-copy .lede{color:#C9C9C9;margin:0}
+.mission-copy .lede b{color:#fff}
+.mission-copy .h2{color:#fff;margin:0}
+.mission-video .video-frame{margin:0}
+@media (max-width:860px){.mission{grid-template-columns:1fr}.mission-copy{justify-items:center;text-align:center}}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;width:100%;margin-top:28px}
+.quotes:empty{display:none}
+.quote{margin:0;text-align:left;background:#0b0b0b;color:#eee;border-radius:14px;padding:26px 24px;display:grid;gap:14px;border:1px solid #1f1f1f}
+.quote p{margin:0;font-size:1.02rem;line-height:1.6}
+.quote p::before{content:"\201C";display:block;font-size:2.6rem;line-height:.6;color:var(--red);margin-bottom:10px}
+.quote cite{font-style:normal;font-size:.85rem;color:#9a9a9a}
+.outcomes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%;margin-top:28px}
+.outcome{border:1px solid var(--line);border-radius:14px;padding:22px 18px;display:grid;gap:6px;text-align:center}
+.outcome b{font-size:1.08rem;letter-spacing:-.01em}
+.outcome span{font-size:.88rem;color:var(--stone)}
+@media (max-width:860px){.outcomes{grid-template-columns:1fr 1fr}}
+.paths{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%;margin-top:18px}
+.path{position:relative;text-align:left;text-decoration:none;color:#fff;background:#000;border-radius:14px;padding:22px 20px 56px;display:grid;align-content:start;gap:8px;min-height:230px;border:1px solid #000;transition:transform .25s ease,border-color .25s ease}
+.path:hover{transform:translateY(-4px);border-color:var(--red)}
+.path-n{font-size:.75rem;letter-spacing:.14em;color:#8a8a8a}
+.path h3{font-size:1.25rem;font-weight:800;letter-spacing:-.01em;margin:0}
+.path p{margin:0;color:#bdbdbd;font-size:.92rem;line-height:1.5}
+.path .arrow{position:absolute;left:20px;bottom:18px;width:34px;height:34px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:1.1rem}
+.path:hover .arrow{background:var(--red);color:#fff}
+@media (max-width:1000px){.paths{grid-template-columns:repeat(2,minmax(0,1fr))}.path:first-child{grid-column:1/-1;min-height:0}}
+@media (max-width:480px){.paths{grid-template-columns:1fr}}
+.helper{position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:45;display:grid;gap:10px;justify-items:start}
+.helper-btn{display:flex;align-items:center;gap:10px;border:1px solid #2a2a2a;background:#000;color:#fff;border-radius:999px;padding:10px 16px 10px 10px;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.helper-dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(#FFC400,#EB141E,#FF78BE,#0A5FDC,#46C828,#FF5A0A,#FFC400)}
+.helper-panel{background:#fff;color:#111;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:14px;display:grid;gap:4px;min-width:240px}
+.helper-title{margin:0 0 6px;font-weight:800;font-size:1rem;padding:4px 8px}
+.helper-panel a{text-decoration:none;color:#111;padding:10px 12px;border-radius:10px;font-size:.93rem}
+.helper-panel a:hover{background:#f1f1f1}
+@media (max-width:600px){.helper-label{display:none}.helper-btn{padding:10px}}
+@media (max-width:700px){.inside figure.tall:last-child{grid-row:auto;grid-column:1/-1}}
 </style>
 
-<a class="side-donate" href="#donate" data-donate>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+<a class="side-donate" href="#donate" data-donate hidden>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="GiANT home"><img src="data:image/png;base64,__DOTSM__" alt="GiANT Mindset" width="565" height="72"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#work">Our Work</a>
-      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#projects">Oaxaca</a>
       <a href="#impact">Our Impact</a>
       <a href="#involved">Get Involved</a>
     </nav>
@@ -344,8 +389,8 @@ body::before{background:#000}
   </div>
   <div class="mobile-nav" id="mobileNav" hidden>
     <div class="wrap">
-      <a href="#work">Our Work</a>
-      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#projects">Oaxaca</a>
       <a href="#impact">Our Impact</a>
       <a href="#involved">Get Involved</a>
     </div>
@@ -356,6 +401,7 @@ body::before{background:#000}
   <!-- HERO -->
   <section class="hero on-dark" aria-label="Welcome">
     <div class="hero-media" aria-hidden="true">
+      <img src="data:image/jpeg;base64,__PH10__" alt="">
       <video id="heroVideo" autoplay muted loop playsinline preload="auto" hidden></video>
     </div>
     <div class="hero-dots" aria-hidden="true"></div>
@@ -364,25 +410,34 @@ body::before{background:#000}
       <p class="think">Think bigger.</p>
       <h1>We help young adults discover and unlock their inner GiANT.</h1>
       <div class="btn-row">
-        <a class="btn btn-white" href="#involved">Get involved</a>
-        <a class="btn btn-ghost" href="#story">Watch our story</a>
+        <a class="btn btn-white" href="#ways">See how you can help</a>
+        <a class="btn btn-ghost" href="#about">Watch our story</a>
       </div>
     </div>
   </section>
 
 
-  <!-- IMPACT VIDEO -->
-  <section class="band on-dark story" id="story" aria-labelledby="storyTitle">
-    <div class="wrap center">
-      <span class="eyebrow">Watch Our Story</span>
-      <h2 class="h2" id="storyTitle" style="margin-top:14px">See the impact for yourself.</h2>
-      <div class="video-frame" id="videoFrame">
+  <!-- MISSION + VIDEO -->
+  <section class="band on-dark story" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="mission">
+        <div class="mission-copy">
+          <span class="eyebrow">About GiANT</span>
+          <h2 class="h2" id="aboutTitle">Young people helping young people.</h2>
+          <p class="lede">GiANT started at Wingate University as a student-led community. Ages 18 to 25 are a big turning point, and school does not always teach <b>money, networking, interviews or how to lead.</b> So we learn it together.</p>
+          <p class="lede">You can show up as you are, try new things, and fail without fear, because failing is part of growing.</p>
+          <a class="btn btn-white" href="#ways">Find your way in</a>
+        </div>
+        <div class="mission-video">
+          <div class="video-frame" id="videoFrame">
         <video id="storyVideo" src="giant-impact-video.mp4" preload="none" playsinline></video>
         <button class="video-poster" id="videoPoster" type="button" aria-label="Play the GiANT impact video">
           <img src="data:image/jpeg;base64,__STORY__" alt="" width="1400" height="787" loading="lazy">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           <span class="video-label" id="videoLabel">Play the full impact video</span>
         </button>
+      </div>
+        </div>
       </div>
       <div class="reels">
         <div class="reels-copy">
@@ -396,18 +451,68 @@ body::before{background:#000}
     </div>
   </section>
 
-  <!-- THE CHALLENGE -->
-  <section class="band" id="work">
+  <!-- TESTIMONIALS -->
+  <section class="band" id="voices" aria-labelledby="voicesTitle">
     <div class="wrap center">
-      <span class="eyebrow">The Challenge</span>
-      <h2 class="h2">Young adults need more than motivation.</h2>
-      <p class="lede">Ages 18 to 25 are a big turning point. Many young people feel unsure about who they are, where they belong, and what skills they need next. School teaches a lot, but it does not always teach <b>money, networking, interviews or how to lead.</b> And growth is hard to do alone.</p>
-      <div class="btn-row">
-        <a class="btn btn-ghost" href="#pillars">See How We Help &rsaquo;</a>
-        <a class="btn btn-red" href="#donate" data-donate>Support Us Today</a>
+      <span class="eyebrow">In their words</span>
+      <h2 class="h2" id="voicesTitle">What our GiANTs are saying.</h2>
+      <div class="quotes" id="quotes"></div>
+      <div class="outcomes" id="outcomes">
+        <div class="outcome"><b>STEM, business and corporate</b><span>Where GiANT members have started their careers</span></div>
+        <div class="outcome"><b>Boston College and France</b><span>Master's programs our members got into</span></div>
+        <div class="outcome"><b>RSO Program of the Year</b><span>Wingate University</span></div>
+        <div class="outcome"><b>RSO Community Service Award</b><span>Wingate University</span></div>
       </div>
     </div>
   </section>
+
+  <!-- FOUR PILLARS (the solution) -->
+  <section class="band" id="pillars">
+    <div class="wrap center">
+      <span class="eyebrow">How we help</span>
+      <h2 class="h2">The GiANT Framework: four pillars, one GiANT.</h2>
+      <p class="lede">Every workshop, event and service project uses one or more of our four pillars. One week you are learning about money, the next you are at a pool party, then you are serving at a local shelter. We mix it up because you need all of it to grow.</p>
+      <div class="pillars" style="text-align:left">
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PG__)" aria-hidden="true"></span><h3>Growth</h3><p>Step outside your comfort zone. Find new skills and build real confidence.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PK__)" aria-hidden="true"></span><h3>Knowledge</h3><p>Workshops on skills you need now: money, LinkedIn, AI tools and interview prep.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PC__)" aria-hidden="true"></span><h3>Community</h3><p>A place where you feel seen, supported and connected to people and leaders.</p></article>
+        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PS__)" aria-hidden="true"></span><h3>Service</h3><p>Give back to your community and find a deeper sense of purpose.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT: OAXACA -->
+  <section class="band on-dark project" id="projects">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">What we have done</span>
+        <h2 class="h2" style="margin-block:14px 20px">Oaxaca, Mexico</h2>
+        <p class="lede">In summer 2026 our team spent four weeks with <b>Centro Esperanza Infantil (CEI)</b> in Oaxaca. We taught youth leadership workshops, helped build systems, and lived alongside the community.</p>
+        <div class="weeks" aria-label="Four week curriculum">
+          <div class="week"><small>Week 1</small><b>Identity</b></div>
+          <div class="week"><small>Week 2</small><b>Storytelling</b></div>
+          <div class="week"><small>Week 3</small><b>AI &amp; Tech</b></div>
+          <div class="week"><small>Week 4</small><b>Legacy</b></div>
+        </div>
+        <div class="facts">
+          <span><strong>July 6 to Aug 2</strong> 2026</span>
+          <span><strong>1,000+</strong> children and families reached</span>
+          <span><strong>4</strong> weeks</span>
+        </div>
+        <a class="btn btn-red" href="#donate" data-donate>Support Our Work</a>
+      </div>
+      <figure class="project-photo"><img src="data:image/jpeg;base64,__OAX__" alt="A GiANT team member smiling with kids at Centro Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <div class="wrap">
+    <div class="proof">
+      <span><b>RSO Program of the Year</b>, Wingate University</span>
+      <span><b>RSO Community Service Award</b></span>
+      <span>Members now in <b>STEM, business and grad school</b></span>
+    </div>
+  </div>
 
   <!-- IMPACT NUMBERS -->
   <section class="band mist" id="impact">
@@ -447,21 +552,6 @@ body::before{background:#000}
     </div>
   </section>
 
-  <!-- FOUR PILLARS (the solution) -->
-  <section class="band" id="pillars">
-    <div class="wrap center">
-      <span class="eyebrow">The GiANT Framework</span>
-      <h2 class="h2">Four pillars. One GiANT.</h2>
-      <p class="lede">Every workshop, event and service project uses one or more of our four pillars. One week you are learning about money, the next you are at a pool party, then you are serving at a local shelter. We mix it up because you need all of it to grow.</p>
-      <div class="pillars" style="text-align:left">
-        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PG__)" aria-hidden="true"></span><h3>Growth</h3><p>Step outside your comfort zone. Find new skills and build real confidence.</p></article>
-        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PK__)" aria-hidden="true"></span><h3>Knowledge</h3><p>Workshops on skills you need now: money, LinkedIn, AI tools and interview prep.</p></article>
-        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PC__)" aria-hidden="true"></span><h3>Community</h3><p>A place where you feel seen, supported and connected to people and leaders.</p></article>
-        <article class="pillar"><span class="bg" style="background-image:url(data:image/jpeg;base64,__PS__)" aria-hidden="true"></span><h3>Service</h3><p>Give back to your community and find a deeper sense of purpose.</p></article>
-      </div>
-    </div>
-  </section>
-
   <!-- INSIDE GIANT -->
   <section class="band" id="inside" style="padding-top:0">
     <div class="wrap center">
@@ -478,58 +568,6 @@ body::before{background:#000}
     </div>
   </section>
 
-  <!-- ABOUT / STORY -->
-  <section class="band mist" id="about">
-    <div class="wrap split about-split">
-      <div class="story">
-        <span class="eyebrow">About GiANT</span>
-        <h2 class="h2" style="margin-top:14px">Young people helping young people.</h2>
-        <p class="lede">GiANT started at Wingate University as a student-led community. We are learning and growing together. You can show up as you are, try new things, and fail without fear, because failing is part of growing.</p>
-        <a class="read-more" href="#involved">Come to an event &rsaquo;</a>
-      </div>
-      <ul class="apart">
-        <li><span class="dot"></span><div><b>Peer-led</b><span class="t">Young people helping young people. Real, not scripted.</span></div></li>
-        <li><span class="dot"></span><div><b>Be yourself</b><span class="t">A judgment-free space to take risks and grow.</span></div></li>
-        <li><span class="dot"></span><div><b>We mix it up</b><span class="t">Career skills, real connection and service in one place.</span></div></li>
-        <li><span class="dot"></span><div><b>What you actually need</b><span class="t">Money, interviews and leadership, not theory.</span></div></li>
-        <li><span class="dot"></span><div><b>Failing is part of growing</b><span class="t">We learn from mistakes, together.</span></div></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PROJECT: OAXACA -->
-  <section class="band on-dark project" id="projects">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Our Projects</span>
-        <h2 class="h2" style="margin-block:14px 20px">Oaxaca, Mexico</h2>
-        <p class="lede">In summer 2026 our team spent four weeks with <b>Centro Esperanza Infantil (CEI)</b> in Oaxaca. We taught youth leadership workshops, helped build systems, and lived alongside the community.</p>
-        <div class="weeks" aria-label="Four week curriculum">
-          <div class="week"><small>Week 1</small><b>Identity</b></div>
-          <div class="week"><small>Week 2</small><b>Storytelling</b></div>
-          <div class="week"><small>Week 3</small><b>AI &amp; Tech</b></div>
-          <div class="week"><small>Week 4</small><b>Legacy</b></div>
-        </div>
-        <div class="facts">
-          <span><strong>July 6 to Aug 2</strong> 2026</span>
-          <span><strong>1,000+</strong> children and families reached</span>
-          <span><strong>4</strong> weeks</span>
-        </div>
-        <a class="btn btn-red" href="#donate" data-donate>Support Our Work</a>
-      </div>
-      <figure class="project-photo"><img src="data:image/jpeg;base64,__OAX__" alt="A GiANT team member smiling with kids at Centro Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
-    </div>
-  </section>
-
-  <!-- PROOF -->
-  <div class="wrap">
-    <div class="proof">
-      <span><b>RSO Program of the Year</b>, Wingate University</span>
-      <span><b>RSO Community Service Award</b></span>
-      <span>Members now in <b>STEM, business and grad school</b></span>
-    </div>
-  </div>
-
   <!-- PARTNERS -->
   <section class="band partners-band" id="partners" aria-labelledby="partnersTitle">
     <div class="wrap center">
@@ -545,17 +583,18 @@ body::before{background:#000}
     </div>
   </section>
 
-  <!-- GET INVOLVED -->
-  <section class="band" id="involved">
-    <div class="wrap center">
-      <span class="eyebrow">Get Involved</span>
-      <h2 class="h2">Find your way in.</h2>
+  <!-- GET INVOLVED: choose your path -->
+  <section class="band mist" id="involved">
+    <div class="wrap center" id="ways">
+      <span class="eyebrow">Get involved</span>
+      <h2 class="h2">Choose your way in.</h2>
       <p class="lede">Come once or come every week. Get involved as much as you want.</p>
-      <div class="ways">
-        <div class="way"><h3>Come to an event</h3><p>Ages 18 to 25. Just show up and see what we are about.</p><a class="read-more" href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener">See events &rsaquo;</a></div>
-        <div class="way"><h3>Volunteer</h3><p>Help plan events and serve your community with us.</p><a class="read-more" href="#contact">Sign up &rsaquo;</a></div>
-        <div class="way"><h3>Share your skills</h3><p>Lead a workshop or panel. Help young adults see what they can do.</p><a class="read-more" href="#contact">Speak with us &rsaquo;</a></div>
-        <div class="way"><h3>Partner or sponsor</h3><p>Your support goes straight to programs, not big staff costs.</p><a class="read-more" href="#contact">Partner with us &rsaquo;</a></div>
+      <div class="paths">
+        <a class="path" href="#donate" data-donate><span class="path-n">01</span><h3>Give</h3><p>Fund workshops, events and service projects. Your gift goes to programs, not big staff costs.</p><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="path" href="#contact" data-pick="Volunteer"><span class="path-n">02</span><h3>Volunteer</h3><p>Help plan events and serve your community with us.</p><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="path" href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener"><span class="path-n">03</span><h3>Come to an event</h3><p>Ages 18 to 25. Just show up and see what we are about.</p><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="path" href="#contact" data-pick="Lead a workshop"><span class="path-n">04</span><h3>Share your skills</h3><p>Lead a workshop or panel. Help young adults see what they can do.</p><span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="path" href="#contact" data-pick="Partner or sponsor"><span class="path-n">05</span><h3>Partner or sponsor</h3><p>Bring your company, school or church alongside GiANT.</p><span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -573,6 +612,18 @@ body::before{background:#000}
   </section>
 </main>
 
+<div class="helper" id="helper">
+  <div class="helper-panel" id="helperPanel" hidden>
+    <p class="helper-title">How can we help?</p>
+    <a href="#donate" data-donate>I want to give</a>
+    <a href="#contact" data-pick="Volunteer">I want to volunteer</a>
+    <a href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener">I want to come to an event</a>
+    <a href="#contact" data-pick="Partner or sponsor">I want to partner or sponsor</a>
+    <a href="#contact" data-pick="Something else">I have a question</a>
+  </div>
+  <button class="helper-btn" id="helperBtn" type="button" aria-expanded="false" aria-controls="helperPanel"><span class="helper-dot" aria-hidden="true"></span><span class="helper-label">How can we help?</span></button>
+</div>
+
 <footer id="contact">
   <div class="wrap">
     <div class="foot">
@@ -584,8 +635,8 @@ body::before{background:#000}
         <h4>Site Map</h4>
         <ul>
           <li><a href="#top">Home</a></li>
-          <li><a href="#work">Our Work</a></li>
-          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Oaxaca</a></li>
           <li><a href="#impact">Our Impact</a></li>
           <li><a href="#involved">Get Involved</a></li>
         </ul>
@@ -756,6 +807,28 @@ body::before{background:#000}
     }
     box.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b) return; if(b.hasAttribute('data-freq')) freq=b.getAttribute('data-freq'); if(b.hasAttribute('data-amt')) amt=b.getAttribute('data-amt'); sync();});
     sync();
+  })();
+
+  // Quick help button (bottom left)
+  (function(){
+    var b=document.getElementById('helperBtn'), p=document.getElementById('helperPanel');
+    if(!b) return;
+    b.addEventListener('click',function(){ var o=b.getAttribute('aria-expanded')==='true'; b.setAttribute('aria-expanded',String(!o)); p.hidden=o; });
+    p.addEventListener('click',function(e){ if(e.target.tagName==='A'){ p.hidden=true; b.setAttribute('aria-expanded','false'); } });
+    document.addEventListener('click',function(e){ if(!document.getElementById('helper').contains(e.target)){ p.hidden=true; b.setAttribute('aria-expanded','false'); } });
+  })();
+  // Links that pick a choice in the contact form
+  document.querySelectorAll('[data-pick]').forEach(function(a){ a.addEventListener('click',function(){ var s=document.getElementById('pf-interest'); if(s) s.value=a.getAttribute('data-pick'); setTimeout(function(){ var n=document.getElementById('pf-name'); if(n) n.focus({preventScroll:true}); },400); }); });
+  // Testimonials: real quotes set in build.py
+  (function(){
+    var Q=__QUOTES__, box=document.getElementById('quotes'); if(!box) return;
+    Q.forEach(function(q){ var f=document.createElement('figure'); f.className='quote'; var pEl=document.createElement('p'); pEl.textContent=q.text; var c=document.createElement('cite'); c.textContent=q.who; f.appendChild(pEl); f.appendChild(c); box.appendChild(f); });
+  })();
+  // Story video: YouTube if set in build.py, else the site's own video file
+  (function(){
+    var yt='__YOUTUBE__', poster=document.getElementById('videoPoster'), frame=document.getElementById('videoFrame');
+    if(!/^[A-Za-z0-9_-]{11}$/.test(yt) || !poster) return;
+    poster.addEventListener('click',function(e){ e.stopImmediatePropagation(); var f=document.createElement('iframe'); f.src='https://www.youtube-nocookie.com/embed/'+yt+'?autoplay=1&rel=0'; f.title='GiANT impact video'; f.allow='autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen=true; f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0'; frame.appendChild(f); poster.style.display='none'; },true);
   })();
   // Partner form: sends to the inbox set in build.py (FormSubmit); preview mode if none
   document.getElementById('partnerForm').addEventListener('submit',function(e){

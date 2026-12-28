@@ -16,6 +16,11 @@ import json
 L={k:v for k,v in LINKS.items() if v.startswith('https://')}
 if STRIPE_ANY: L['any']=STRIPE_ANY
 t=t.replace('__LINKS__',json.dumps(L))
+# Real quotes from members, in their own words. Leave empty until Guy sends them.
+QUOTES=[]   # e.g. {'text':'...', 'who':'Name, GiANT member'}
+t=t.replace('__QUOTES__',json.dumps(QUOTES).replace('</','<\\/'))
+YOUTUBE=''  # 11-character YouTube video id for the impact video
+t=t.replace('__YOUTUBE__',YOUTUBE)
 t=t.replace('__FORMTO__','https://formsubmit.co/ajax/'+FORM_INBOX if FORM_INBOX else '')
 t=t.replace('__EMAIL__',EMAIL)
 import re
