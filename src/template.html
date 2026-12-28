@@ -531,6 +531,13 @@ img,video{max-width:100%}
   .give-amts button{padding:.75em 0;font-size:1rem}
 }
 @media (max-width:380px){.think{font-size:2.8rem}.istats{grid-template-columns:1fr}.soc-row{grid-template-columns:1fr}}
+.mission-photo{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#111}
+.mission-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.doc-card{margin:28px auto 0;max-width:1000px;border:1px solid #222;border-radius:16px;padding:22px 22px;display:grid;gap:10px;justify-items:start;text-align:left;background:#0b0b0b}
+.doc-card p{margin:0;color:#c9c9c9}
+.next-trip .h2{font-size:clamp(2rem,5vw,3.2rem)}
+.who-panel ul a{color:#fff;font-weight:600}
+@media (max-width:600px){.doc-card{padding:18px}.doc-card .btn{width:100%;justify-content:center}}
 </style>
 
 <a class="side-donate" href="#donate" data-donate hidden>Donate <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
@@ -563,7 +570,7 @@ img,video{max-width:100%}
   <!-- HERO -->
   <section class="hero on-dark" aria-label="Welcome">
     <div class="hero-media" aria-hidden="true">
-      <img src="data:image/jpeg;base64,__HERO__" alt="">
+      <img src="data:image/jpeg;base64,__HERO__" alt="The GiANT team on the steps of a campus building, one member jumping">
       <video id="heroVideo" autoplay muted loop playsinline preload="auto" hidden></video>
     </div>
     <div class="hero-dots" aria-hidden="true"></div>
@@ -573,7 +580,7 @@ img,video{max-width:100%}
       <video class="brand-loop" src="data:video/mp4;base64,__MOVE__" autoplay muted loop playsinline preload="auto" aria-label="GiANT Mindset moving logo"></video>
       <div class="btn-row">
         <a class="btn btn-white" href="#ways">See how you can help</a>
-        <a class="btn btn-ghost" href="#about">Watch our story</a>
+        <a class="btn btn-ghost" href="__STORYHREF__">__STORYLABEL__</a>
       </div>
     </div>
   </section>
@@ -607,14 +614,19 @@ img,video{max-width:100%}
           <a class="btn btn-white" href="#ways">Find your way in</a>
         </div>
         <div class="mission-video">
+<!--VIDEO-->
           <div class="video-frame" id="videoFrame">
         <video id="storyVideo" src="giant-impact-video.mp4" preload="none" playsinline></video>
         <button class="video-poster" id="videoPoster" type="button" aria-label="Play the GiANT impact video">
-          <img src="data:image/jpeg;base64,__STORY__" alt="" width="1400" height="787" loading="lazy">
+          <img src="data:image/jpeg;base64,__STORY__" alt="Kids playing in the courtyard at Centro Esperanza Infantil in Oaxaca" width="1400" height="787" loading="lazy">
           <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           <span class="video-label" id="videoLabel">Play the full impact video</span>
         </button>
       </div>
+<!--/VIDEO-->
+<!--NOVIDEO-->
+          <figure class="mission-photo"><img src="data:image/jpeg;base64,__STORY__" alt="Kids playing in the courtyard at Centro Esperanza Infantil in Oaxaca" width="1400" height="787" loading="lazy"></figure>
+<!--/NOVIDEO-->
         </div>
       </div>
       <div class="reels">
@@ -625,6 +637,11 @@ img,video{max-width:100%}
         </div>
         <figure class="reel"><video class="reel-video" src="data:video/mp4;base64,__VANIM__" muted loop playsinline preload="metadata" aria-label="That's GiANT animated logo"></video><figcaption>That's GiANT</figcaption></figure>
         <figure class="reel"><video class="reel-video" src="data:video/mp4;base64,__VFOLLOW__" muted loop playsinline preload="metadata" aria-label="Follow GiANT for more purposeful content"></video><figcaption>Follow us</figcaption></figure>
+      </div>
+      <div class="doc-card">
+        <span class="eyebrow">Documentary coming soon</span>
+        <p>We're finishing our documentary about our time in Oaxaca. Follow us on Instagram for clips while we finish it.</p>
+        <a class="btn btn-ghost" href="__IG__" target="_blank" rel="noopener">Follow on Instagram</a>
       </div>
     </div>
   </section>
@@ -650,6 +667,16 @@ img,video{max-width:100%}
         <a class="btn btn-red" href="#donate" data-donate>Support Our Work</a>
       </div>
       <figure class="project-photo"><img src="data:image/jpeg;base64,__OAX__" alt="A GiANT team member smiling with kids at Centro Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- COMING NEXT: MOROCCO -->
+  <section class="band next-trip" id="morocco" aria-labelledby="moroccoTitle">
+    <div class="wrap center">
+      <span class="eyebrow">Coming summer 2027</span>
+      <h2 class="h2" id="moroccoTitle">Next stop: Morocco.</h2>
+      <p class="lede">GiANT is planning a trip to Morocco for summer 2027. Want to hear about it first?</p>
+      <div class="btn-row"><a class="btn btn-white" href="#contact" data-pick="Morocco 2027 updates">Get updates</a></div>
     </div>
   </section>
 
@@ -702,7 +729,7 @@ img,video{max-width:100%}
         <div class="who-panel" data-panel="give" role="tabpanel" hidden><h3>Fund the next GiANT.</h3><ul><li>Your gift goes to programs, not big staff costs</li><li>Give once or monthly</li><li>Supports workshops here and our work in Oaxaca</li></ul><div class="btn-row"><a class="btn btn-red" href="#donate" data-donate>Give now</a><a class="btn btn-ghost" href="#contact" data-pick="Donate or give monthly">Ask about giving</a></div></div>
         <div class="who-panel" data-panel="volunteer" role="tabpanel" hidden><h3>Serve with us.</h3><ul><li>Help plan and run events</li><li>Food distribution and service projects</li><li>Build leadership while you give back</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Volunteer">Sign up to volunteer</a></div></div>
         <div class="who-panel" data-panel="business" role="tabpanel" hidden><h3>Grow the next generation with us.</h3><ul><li>Sponsor a workshop, event or trip</li><li>Meet driven young talent</li><li>Your support goes straight to programs</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Partner or sponsor">Become a sponsor</a><a class="btn btn-ghost" href="#donate" data-donate>Give now</a></div></div>
-        <div class="who-panel" data-panel="school" role="tabpanel" hidden><h3>Partner with GiANT.</h3><ul><li>Programs for K-12 students: public speaking, science, tech and confidence</li><li>Service days with your community</li><li>Peer-led support for your students</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="School or community partner">Start a partnership</a></div></div>
+        <div class="who-panel" data-panel="school" role="tabpanel" hidden><h3>Partner with GiANT.</h3><ul><li><a href="#contact" data-pick="School or community partner">Bring GiANT to your school or after-school program</a></li><li>Programs for K-12 students: public speaking, science, tech and confidence</li><li>Service days with your community</li><li>Peer-led support for your students</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="School or community partner">Start a partnership</a></div></div>
         <div class="who-panel" data-panel="speaker" role="tabpanel" hidden><h3>Share what you know.</h3><ul><li>Lead a workshop or join a panel</li><li>Young adults who want to learn and ask real questions</li><li>Flexible: in person or online</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Lead a workshop">Lead a workshop</a></div></div>
       </div>
     </div>
@@ -775,7 +802,7 @@ img,video{max-width:100%}
           <label for="pf-phone">Phone (optional)</label>
           <input id="pf-phone" name="phone" type="tel" autocomplete="tel">
           <label for="pf-interest">I want to</label>
-          <select id="pf-interest" name="interest"><option>Come to events</option><option>Volunteer</option><option>Donate or give monthly</option><option>Partner or sponsor</option><option>School or community partner</option><option>Lead a workshop</option><option>Something else</option></select>
+          <select id="pf-interest" name="interest"><option>Come to events</option><option>Morocco 2027 updates</option><option>Volunteer</option><option>Donate or give monthly</option><option>Partner or sponsor</option><option>School or community partner</option><option>Lead a workshop</option><option>Something else</option></select>
           <label for="pf-message">Message</label>
           <textarea id="pf-message" name="message" rows="3"></textarea>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
