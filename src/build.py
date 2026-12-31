@@ -9,7 +9,7 @@ KEYS=[('PH10','ph10'),('PH02','ph02'),('CEI636','cei636'),('CEI653','cei653'),('
 EXT={'image/jpeg':'jpg','image/png':'png','video/mp4':'mp4'}
 
 # ---- settings (fill in when Guy sends them) ----
-STRIPE='https://buy.stripe.com/5kQ14m5MfenX4rm6540sU00'
+STRIPE='https://donate.stripe.com/28E7sKb6zfs18HC7980sU01'
 STRIPE_ANY=''   # Stripe payment link where the donor picks the amount
 FORM_INBOX=''   # inbox that gets form messages, e.g. name@domain
 EMAIL='giant@giantorganization.org'
