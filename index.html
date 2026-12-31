@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="GiANT Mindset | Think bigger.">
 <meta name="twitter:description" content="GiANT Mindset helps young adults ages 18 to 25 discover and unlock their inner GiANT through workshops, community and service.">
 <meta name="twitter:image" content="https://giantorganization.org/assets/ph10.jpg">
-<title>GiANT Mindset</title>
+<title>GiANT Mindset | Think bigger.</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/fav32.png">
 <link rel="apple-touch-icon" href="assets/fav180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -556,6 +556,20 @@ img,video{max-width:100%}
 .next-trip .h2{font-size:clamp(2rem,5vw,3.2rem)}
 .who-panel ul a{color:#fff;font-weight:600}
 @media (max-width:600px){.doc-card{padding:18px}.doc-card .btn{width:100%;justify-content:center}}
+.did-title{font-size:1rem;font-weight:700;margin:22px 0 8px;color:#fff}.did{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}.did li{position:relative;padding-left:22px;color:rgba(255,255,255,.82);line-height:1.5}.did li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--red,#e63946)}
+
+/* Less red (Guy: red is too much). Black and white with small color pops. */
+.btn-red,.cta .btn-white,#stripeBtn{background:#fff;color:#000}
+.btn-red:hover,.cta .btn-white:hover,#stripeBtn:hover{background:#e9e9e9;color:#000}
+.btn-red .heart,.cta .btn-white .heart,#stripeBtn .heart{color:#EB141E}
+.side-donate{background:#fff;color:#000}
+.cta{background:#000;border-top:1px solid rgba(255,255,255,.12)}
+.num .plus,.istat .plus{background:linear-gradient(90deg,#FFC400,#FF78BE,#0A5FDC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-top{border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#FFC400,#EB141E,#FF78BE,#0A5FDC,#46C828) 1}
+.eyebrow{color:#AAAAAA}
+.next-goal{margin:4px 0 14px;font-weight:600;color:#fff}
+.istat:hover,.istat[aria-expanded="true"]{border-color:#fff;box-shadow:0 18px 40px rgba(255,255,255,.08)}
+@media (max-width:700px){.pillars4{grid-template-columns:1fr 1fr;gap:8px}.p4{aspect-ratio:3/4}.p4-text{padding:12px 10px;gap:3px}.p4 h3{font-size:1.05rem}.p4 p{font-size:.78rem;line-height:1.35}.p4-n{font-size:.68rem}}
 </style>
 </head>
 <body>
@@ -568,6 +582,7 @@ img,video{max-width:100%}
     <nav class="nav" aria-label="Main">
       <a href="#about">About</a>
       <a href="#projects">Oaxaca</a>
+      <a href="#morocco">Morocco 2027</a>
       <a href="#impact">Our Impact</a>
       <a href="#involved">Get Involved</a>
     </nav>
@@ -580,6 +595,7 @@ img,video{max-width:100%}
     <div class="wrap">
       <a href="#about">About</a>
       <a href="#projects">Oaxaca</a>
+      <a href="#morocco">Morocco 2027</a>
       <a href="#impact">Our Impact</a>
       <a href="#involved">Get Involved</a>
     </div>
@@ -599,7 +615,7 @@ img,video{max-width:100%}
       <h1>We help young adults discover and unlock their inner GiANT.</h1>
       <video class="brand-loop" src="assets/move.mp4" autoplay muted loop playsinline preload="metadata" aria-label="GiANT Mindset moving logo"></video>
       <div class="btn-row">
-        <a class="btn btn-white" href="#ways">See how you can help</a>
+        <a class="btn btn-white" href="#involved">See how you can help</a>
         <a class="btn btn-ghost" href="#projects">See our work</a>
       </div>
     </div>
@@ -613,10 +629,10 @@ img,video{max-width:100%}
       <h2 class="h2" id="impactTitle">Real people. Real growth.</h2>
       <p class="lede">Tap a number to see the story behind it.</p>
       <div class="istats">
-        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="1500">1,500<span class="plus">+</span></span><span class="label">young adults served since we started</span><span class="more">Through workshops, events and service projects at Wingate University and beyond.</span><span class="bar"><i style="--w:100%"></i></span></button>
-        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="252">252</span><span class="label">young adults in 2025</span><span class="more">252 young adults took part in one year, through 20 events and 15 workshops.</span><span class="bar"><i style="--w:62%"></i></span></button>
-        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="1000">1,000<span class="plus">+</span></span><span class="label">children and families reached in Oaxaca</span><span class="more">Four weeks with Centro Esperanza Infantil in summer 2026: identity, storytelling, AI and tech, and legacy.</span><span class="bar"><i style="--w:80%"></i></span></button>
-        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="50">50<span class="plus">+</span></span><span class="label">service hours given back</span><span class="more">Food distribution, packing food for families, and hosting Special Olympics at Wingate University.</span><span class="bar"><i style="--w:45%"></i></span></button>
+        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="1500">1,500<span class="plus">+</span></span> <span class="label">young adults served since we started</span> <span class="more">Through workshops, events and service projects at Wingate University and beyond.</span><span class="bar"><i style="--w:100%"></i></span></button>
+        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="252">252</span> <span class="label">young adults in 2025</span> <span class="more">252 young adults took part in one year, through 20 events and 15 workshops.</span><span class="bar"><i style="--w:62%"></i></span></button>
+        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="1000">1,000<span class="plus">+</span></span> <span class="label">children and families reached in Oaxaca</span> <span class="more">Four weeks with Centro de Esperanza Infantil in summer 2026: identity, storytelling, AI and tech, and legacy.</span><span class="bar"><i style="--w:80%"></i></span></button>
+        <button class="istat" type="button" aria-expanded="false"><span class="num" data-count="50">50<span class="plus">+</span></span> <span class="label">service hours given back</span> <span class="more">Food distribution, packing food for families, and hosting Special Olympics at Wingate University.</span><span class="bar"><i style="--w:45%"></i></span></button>
       </div>
     </div>
     <div class="ticker" aria-hidden="true"><div class="ticker-row"><span><b>20</b> events a year</span><span><b>15</b> workshops</span><span><b>12</b> industry leaders</span><span><b>5</b> community partners</span><span><b>RSO</b> Program of the Year</span><span><b>RSO</b> Community Service Award</span><span><b>20</b> events a year</span><span><b>15</b> workshops</span><span><b>12</b> industry leaders</span><span><b>5</b> community partners</span><span><b>RSO</b> Program of the Year</span><span><b>RSO</b> Community Service Award</span></div></div>
@@ -631,10 +647,10 @@ img,video{max-width:100%}
           <h2 class="h2" id="aboutTitle">Young people helping young people.</h2>
           <p class="lede">GiANT started at Wingate University as a student-led community. Ages 18 to 25 are a big turning point, and school does not always teach <b>money, networking, interviews or how to lead.</b> So we learn it together.</p>
           <p class="lede">You can show up as you are, try new things, and fail without fear, because failing is part of growing.</p>
-          <a class="btn btn-white" href="#ways">Find your way in</a>
+          <a class="btn btn-white" href="#involved">Find your way in</a>
         </div>
         <div class="mission-video">
-          <figure class="mission-photo"><img src="assets/story.jpg" alt="Kids playing in the courtyard at Centro Esperanza Infantil in Oaxaca" width="1400" height="787" loading="lazy"></figure>
+          <figure class="mission-photo"><img src="assets/story.jpg" alt="Kids playing in the courtyard at Centro de Esperanza Infantil in Oaxaca" width="1400" height="787" loading="lazy"></figure>
         </div>
       </div>
       <div class="reels">
@@ -660,21 +676,26 @@ img,video{max-width:100%}
       <div>
         <span class="eyebrow">What we have done</span>
         <h2 class="h2" style="margin-block:14px 20px">Oaxaca, Mexico</h2>
-        <p class="lede">In summer 2026 our team spent four weeks with <b>Centro Esperanza Infantil (CEI)</b> in Oaxaca. We taught youth leadership workshops, helped build systems, and lived alongside the community.</p>
+        <p class="lede">In summer 2026 our team spent four weeks with <b>Centro de Esperanza Infantil (CEI)</b> in Oaxaca. We taught youth leadership workshops, helped build systems, and lived alongside the community.</p>
         <div class="weeks" aria-label="Four week curriculum">
           <div class="week"><small>Week 1</small><b>Identity</b></div>
           <div class="week"><small>Week 2</small><b>Storytelling</b></div>
           <div class="week"><small>Week 3</small><b>AI &amp; Tech</b></div>
           <div class="week"><small>Week 4</small><b>Legacy</b></div>
         </div>
+        <h3 class="did-title">What we did</h3>
+        <ul class="did">
+          <li>Ran youth leadership workshops every week: Identity, Storytelling, AI &amp; Tech and Legacy.</li>
+          <li>Helped with a back-to-school day at CEI, handing out shoes, books, school supplies and bags to students.</li>
+        </ul>
         <div class="facts">
-          <span><strong>July 6 to Aug 2</strong> 2026</span>
+          <span><strong>July 6 to Aug 2,</strong> 2026</span>
           <span><strong>1,000+</strong> children and families reached</span>
           <span><strong>4</strong> weeks</span>
         </div>
-        <a class="btn btn-red" href="#donate" data-donate>Support Our Work</a>
+        <a class="btn btn-red" href="#donate" data-donate>Support our work</a>
       </div>
-      <figure class="project-photo"><img src="assets/oax.jpg" alt="A GiANT team member smiling with kids at Centro Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
+      <figure class="project-photo"><img src="assets/oax.jpg" alt="A GiANT team member smiling with kids at Centro de Esperanza Infantil" width="1200" height="800" loading="lazy"><figcaption>With the kids at CEI, Oaxaca, summer 2026</figcaption></figure>
     </div>
   </section>
 
@@ -696,9 +717,9 @@ img,video{max-width:100%}
       <ul class="partners">
         <li><img class="plogo flow" src="assets/flow.png" alt="Flow Outreach logo" width="126" height="42"><span>Flow Outreach</span></li>
         <li><b>NCCDC</b><span>New Covenant CDC</span></li>
-        <li><img class="plogo" src="assets/ucps.png" alt="Union County Public Schools logo" width="266" height="84"><span>Union County Schools</span></li>
+        <li><img class="plogo" src="assets/ucps.png" alt="Union County Public Schools logo" width="266" height="84"><span>Union County Public Schools</span></li>
         <li><img class="plogo" src="assets/cec.png" alt="Business Executive Club logo" width="240" height="240" style="max-height:64px"><span>Business Executive Club</span></li>
-        <li><img class="plogo cei" src="assets/cei.jpg" alt="Centro de Esperanza Infantil logo" width="355" height="360"><span>Centro Esperanza Infantil</span></li>
+        <li><img class="plogo cei" src="assets/cei.jpg" alt="Centro de Esperanza Infantil logo" width="355" height="360"><span>Centro de Esperanza Infantil</span></li>
       </ul>
     </div>
   </section>
@@ -733,11 +754,11 @@ img,video{max-width:100%}
         <button type="button" role="tab" aria-selected="false" data-who="speaker">Speaker or mentor</button>
       </div>
       <div class="who-panels">
-        <div class="who-panel" data-panel="young" role="tabpanel"><h3>Come as you are.</h3><ul><li>Workshops on money, LinkedIn, AI tools and interviews</li><li>Meet people like you and industry leaders</li><li>No pressure. Come once or every week.</li></ul><div class="btn-row"><a class="btn btn-red" href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener">See upcoming events</a><a class="btn btn-ghost" href="#contact" data-pick="Come to events">Get event updates</a></div></div>
+        <div class="who-panel" data-panel="young" role="tabpanel"><h3>Come as you are.</h3><ul><li>Workshops on money, LinkedIn, AI tools and interviews</li><li>Meet people like you and industry leaders</li><li>No pressure. Come once or every week.</li></ul><div class="btn-row"><a class="btn btn-red" href="https://www.instagram.com/giantmindset/" target="_blank" rel="noopener">See events on Instagram</a><a class="btn btn-ghost" href="#contact" data-pick="Come to events">Get event updates</a></div></div>
         <div class="who-panel" data-panel="give" role="tabpanel" hidden><h3>Fund the next GiANT.</h3><ul><li>Your gift goes to programs, not big staff costs</li><li>Give once or monthly</li><li>Supports workshops here and our work in Oaxaca</li></ul><div class="btn-row"><a class="btn btn-red" href="#donate" data-donate>Give now</a><a class="btn btn-ghost" href="#contact" data-pick="Donate or give monthly">Ask about giving</a></div></div>
         <div class="who-panel" data-panel="volunteer" role="tabpanel" hidden><h3>Serve with us.</h3><ul><li>Help plan and run events</li><li>Food distribution and service projects</li><li>Build leadership while you give back</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Volunteer">Sign up to volunteer</a></div></div>
         <div class="who-panel" data-panel="business" role="tabpanel" hidden><h3>Grow the next generation with us.</h3><ul><li>Sponsor a workshop, event or trip</li><li>Meet driven young talent</li><li>Your support goes straight to programs</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Partner or sponsor">Become a sponsor</a><a class="btn btn-ghost" href="#donate" data-donate>Give now</a></div></div>
-        <div class="who-panel" data-panel="school" role="tabpanel" hidden><h3>Partner with GiANT.</h3><ul><li><a href="#contact" data-pick="School or community partner">Bring GiANT to your school or after-school program</a></li><li>Programs for K-12 students: public speaking, science, tech and confidence</li><li>Service days with your community</li><li>Peer-led support for your students</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="School or community partner">Start a partnership</a></div></div>
+        <div class="who-panel" data-panel="school" role="tabpanel" hidden><h3>Partner with GiANT.</h3><ul><li><a href="#contact" data-pick="School or community partner">Bring GiANT to your school or after-school program</a></li><li>Programs for K-12 students: public speaking, science, tech and confidence</li><li>Service days with your community</li><li>Peer-led support for your students</li></ul><p class="next-goal">Next goal: 100 young people in North Carolina this year. Bring GiANT to your school or after-school program.</p><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="School or community partner">Start a partnership</a></div></div>
         <div class="who-panel" data-panel="speaker" role="tabpanel" hidden><h3>Share what you know.</h3><ul><li>Lead a workshop or join a panel</li><li>Young adults who want to learn and ask real questions</li><li>Flexible: in person or online</li></ul><div class="btn-row"><a class="btn btn-red" href="#contact" data-pick="Lead a workshop">Lead a workshop</a></div></div>
       </div>
     </div>
@@ -758,8 +779,8 @@ img,video{max-width:100%}
       <h2>Become a partner of change</h2>
       <p>Help one more young adult step outside their comfort zone and unlock their inner GiANT.</p>
       <div class="btn-row">
-        <a class="btn btn-white" href="#donate" data-donate>Donate Now <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
-        <a class="btn btn-ghost" href="#contact">Partner With Us</a>
+        <a class="btn btn-white" href="#donate" data-donate>Donate now <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.5 3 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.9 0 6 4 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></a>
+        <a class="btn btn-ghost" href="#contact" data-pick="Partner or sponsor">Partner with us</a>
       </div>
     </div>
   </section>
@@ -769,9 +790,9 @@ img,video{max-width:100%}
   <div class="helper-panel" id="helperPanel" hidden>
     <p class="helper-title">How can we help?</p>
     <a href="#donate" data-donate>I want to give</a>
-    <a href="#ways" data-whopick="volunteer">I want to volunteer</a>
-    <a href="#ways" data-whopick="young">I want to come to an event</a>
-    <a href="#ways" data-whopick="business">I want to partner or sponsor</a>
+    <a href="#involved" data-whopick="volunteer">I want to volunteer</a>
+    <a href="#involved" data-whopick="young">I want to come to an event</a>
+    <a href="#involved" data-whopick="business">I want to partner or sponsor</a>
     <a href="#contact" data-pick="Something else">I have a question</a>
   </div>
   <button class="helper-btn" id="helperBtn" type="button" aria-expanded="false" aria-controls="helperPanel" aria-label="How can we help?"><span class="helper-dot" aria-hidden="true"></span><span class="helper-label">How can we help?</span></button>
@@ -792,6 +813,8 @@ img,video{max-width:100%}
           <li><a href="#projects">Oaxaca</a></li>
           <li><a href="#impact">Our Impact</a></li>
           <li><a href="#involved">Get Involved</a></li>
+          <li><a href="#morocco">Morocco 2027</a></li>
+          <li><a href="#donate" data-donate>Donate</a></li>
         </ul>
       </div>
       <div>
@@ -801,7 +824,7 @@ img,video{max-width:100%}
         <div class="socials" id="footSocials"></div>
       </div>
       <div>
-        <h4>Become a Partner of Change</h4>
+        <h4>Become a partner of change</h4>
         <form class="partner" id="partnerForm" data-endpoint="" novalidate>
           <label for="pf-name">Name</label>
           <input id="pf-name" name="name" type="text" autocomplete="name" required>
@@ -810,7 +833,7 @@ img,video{max-width:100%}
           <label for="pf-phone">Phone (optional)</label>
           <input id="pf-phone" name="phone" type="tel" autocomplete="tel">
           <label for="pf-interest">I want to</label>
-          <select id="pf-interest" name="interest"><option>Come to events</option><option>Morocco 2027 updates</option><option>Volunteer</option><option>Donate or give monthly</option><option>Partner or sponsor</option><option>School or community partner</option><option>Lead a workshop</option><option>Something else</option></select>
+          <select id="pf-interest" name="interest"><option value="Come to events">come to events</option><option value="Morocco 2027 updates">Morocco 2027 updates</option><option value="Volunteer">volunteer</option><option value="Donate or give monthly">donate or give monthly</option><option value="Partner or sponsor">partner or sponsor</option><option value="School or community partner">school or community partner</option><option value="Lead a workshop">lead a workshop</option><option value="Something else">something else</option></select>
           <label for="pf-message">Message</label>
           <textarea id="pf-message" name="message" rows="3"></textarea>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -820,7 +843,7 @@ img,video{max-width:100%}
       </div>
     </div>
     <div class="copy">
-      <span>&copy; 2026 GiANT Mindset. All rights reserved.</span>
+      <span>&copy; <span id="yr">2026</span> GiANT Mindset. All rights reserved.</span>
       <span>Discover Your Inner GiANT.</span>
     </div>
   </div>
@@ -902,6 +925,7 @@ img,video{max-width:100%}
   }
 
   // Donate popup
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
   var modal=document.getElementById('donateModal'), lastFocus=null;
   function openDonate(){ lastFocus=document.activeElement; modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; setTimeout(function(){ document.getElementById('stripeBtn').focus(); },50); }
   function closeDonate(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
@@ -910,9 +934,15 @@ img,video{max-width:100%}
   modal.addEventListener('click',function(e){ if(e.target===modal) closeDonate(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('open')) closeDonate(); });
   document.getElementById('stripeBtn').addEventListener('click',function(e){ if(this.getAttribute('href').charAt(0)==='#'){ e.preventDefault(); this.firstChild.nodeValue='Stripe link goes here soon '; } });
-  // Show the popup once per visit after a few seconds
+  // Show the popup at most once per visit, on bigger screens only, after the visitor scrolls past Our Impact
+  function markSeen(){ try{ sessionStorage.setItem('giantDonateSeen','1'); }catch(err){} }
+  modal.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click',markSeen); });
   var seen=false; try{ seen=sessionStorage.getItem('giantDonateSeen')==='1'; }catch(err){}
-  if(!seen){ setTimeout(function(){ if(!modal.classList.contains('open')){ openDonate(); try{ sessionStorage.setItem('giantDonateSeen','1'); }catch(err){} } },9000); }
+  var impactEl=document.getElementById('impact');
+  if(!seen && impactEl && window.matchMedia('(min-width:900px)').matches){
+    var onScroll=function(){ var r=impactEl.getBoundingClientRect(); if(r.bottom<0){ window.removeEventListener('scroll',onScroll); try{ if(sessionStorage.getItem('giantDonateSeen')==='1') return; }catch(err){} if(!modal.classList.contains('open')){ openDonate(); markSeen(); } } };
+    window.addEventListener('scroll',onScroll,{passive:true});
+  }
 
   // Impact video as hero background (shows once a video source is added)
   var hv=document.getElementById('heroVideo');
@@ -998,7 +1028,7 @@ img,video{max-width:100%}
   })();
   // Social links set in build.py
   (function(){
-    var S={"instagram": "https://www.instagram.com/giantmindset/", "tiktok": "https://www.tiktok.com/@giantmindsetorg", "linkedin": "", "x": "https://x.com/GIANTMINDSETORG"}, I={
+    var S={"instagram": "https://www.instagram.com/giantmindset/", "tiktok": "https://www.tiktok.com/@giantmindsetorg", "linkedin": "https://www.linkedin.com/in/giant-mindset-0a25882b6", "x": "https://x.com/GIANTMINDSETORG"}, I={
       instagram:'<path d="M12 7.3a4.7 4.7 0 100 9.4 4.7 4.7 0 000-9.4zm0 7.7a3 3 0 110-6 3 3 0 010 6zm6-7.9a1.1 1.1 0 11-2.2 0 1.1 1.1 0 012.2 0zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.7 2.8S2.1 5.4 2 7c-.1 1.6-.1 6.4 0 8 .1 1.6.4 3 1.7 4.2S6.4 20.9 8 21c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.3-1.7s1.5-2.6 1.6-4.2c.1-1.7.1-6.5 0-8.1zm-2.1 9.9a3.2 3.2 0 01-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 01-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.2 3.2 0 011.8-1.8C7.6 3.2 10.6 3.3 12 3.3s4.4-.1 5.7.4a3.2 3.2 0 011.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7z"/>',
       tiktok:'<path d="M16.6 2h-3.4v13.4a2.9 2.9 0 11-2.1-2.8V9.1a6.3 6.3 0 105.5 6.3V8.6a8 8 0 004.7 1.5V6.7a4.7 4.7 0 01-4.7-4.7z"/>',
       linkedin:'<path d="M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/>',
@@ -1018,7 +1048,7 @@ img,video{max-width:100%}
     e.preventDefault();
     var f=e.target, name=document.getElementById('pf-name').value.trim(), email=document.getElementById('pf-email').value.trim(), msg=document.getElementById('formMsg'), ep=f.getAttribute('data-endpoint');
     if(!name||!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent='Please add your name and a valid email.'; return; }
-    if(!/^https:/.test(ep)){ msg.textContent='Thanks, '+name+'! This form will send to GiANT once the site is live.'; f.reset(); return; }
+    if(!/^https:/.test(ep)){ msg.textContent='Sorry, our form inbox is not set up yet. Please DM us on Instagram @giantmindset so we see your message.'; return; }
     var data=new FormData(f); data.append('_subject','New GiANT website message: '+document.getElementById('pf-interest').value); data.append('_template','table');
     msg.textContent='Sending...';
     fetch(ep,{method:'POST',body:data,headers:{'Accept':'application/json'}}).then(function(r){ if(!r.ok) throw 0; msg.textContent='Thanks, '+name+'! We got your message and will reach out soon.'; f.reset(); }).catch(function(){ msg.textContent='Sorry, that did not send. Please DM us on Instagram @giantmindset.'; });
